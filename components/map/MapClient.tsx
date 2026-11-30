@@ -203,7 +203,6 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   Zona: "Zona",
   fungsi: "Fungsi",
   dimensi: "Dimensi",
-  kategori: "Kategori",
   provider: "Provider",
   lebar_max: "Lebar Maximum",
   lebar_min: "Lebar Minimum",
