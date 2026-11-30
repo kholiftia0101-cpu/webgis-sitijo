@@ -131,6 +131,45 @@ function escapeHtml(value: unknown) {
   return String(value ?? "-").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c] || c));
 }
 
+// Alias nama atribut yang ditampilkan pada popup seluruh layer utilitas.
+// Key dibuat lowercase agar tetap cocok meskipun nama kolom dari sumber berbeda kapitalisasi.
+const POPUP_FIELD_ALIASES: Record<string, string> = {
+  id: "ID",
+  id_bidang: "ID Bidang",
+  id_jalan: "ID Jalan",
+  nama: "Nama",
+  nama_objek: "Nama Objek",
+  namobj: "Nama Objek",
+  kelas: "Kelas Infrastruktur",
+  subkelas: "Subkelas Infrastruktur",
+  tahun: "Tahun Data",
+  tahun_data: "Tahun Data",
+  tinggi: "Tinggi (m)",
+  easting: "Koordinat X",
+  northing: "Koordinat Y",
+  x: "Koordinat X",
+  y: "Koordinat Y",
+  nama_jalan: "Nama Jalan",
+  kemantren: "Kemantren",
+  kecamatan: "Kemantren",
+  kelurahan: "Kelurahan",
+  desa: "Kelurahan",
+  rw: "RW",
+  rt: "RT",
+  luas: "Luas",
+  luas_ha: "Luas Area (ha)",
+  panjang: "Panjang (m)",
+  diameter: "Diameter",
+  material: "Material",
+  kondisi: "Kondisi",
+  keterangan: "Keterangan",
+};
+
+function getPopupFieldLabel(fieldName: string): string {
+  const normalized = fieldName.trim().toLowerCase();
+  return POPUP_FIELD_ALIASES[normalized] || fieldName;
+}
+
 export default function MapClient() {
   const router = useRouter();
   const [sidebarOpen,setSidebarOpen]=useState(true);
@@ -523,10 +562,11 @@ export default function MapClient() {
           const props = feature.properties || {};
 
           const rows = Object.entries(props)
-            .filter(([key]) => key !== "style")
-            .map(([key, value]) =>
-              `<tr><td><b>${escapeHtml(key)}</b></td><td>: ${escapeHtml(value)}</td></tr>`
-            )
+            .filter(([key]) => key.toLowerCase() !== "style")
+            .map(([key, value]) => {
+              const label = getPopupFieldLabel(key);
+              return `<tr><td><b>${escapeHtml(label)}</b></td><td>: ${escapeHtml(value)}</td></tr>`;
+            })
             .join("");
 
           layer.bindPopup(
