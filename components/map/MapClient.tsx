@@ -202,8 +202,26 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   tipe: "Tipe",
   Zona: "Zona",
   fungsi: "Fungsi",
-  dimensi: "Dimensi"
-  
+  dimensi: "Dimensi",
+  kategori: "Kategori",
+  provider: "Provider",
+  lebar_max: "Lebar Maximum",
+  lebar_min: "Lebar Minimum",
+  lebar_rata: "Lebar Rerata",
+  lebar: "Lebar",
+  h: "Tinggi",
+  lebar_tro: "Lebar Trotoar",
+  id_trotoar: "ID Trotoar",
+  id_tm: "ID TM",
+  nama_gi: "Nama GI",
+  klasifikasi: "Klasifikasi",
+  posisi_fas: "Posisi",
+  ukuran_kaw: "Ukuran",
+  id_tr: "ID TR",
+  deskripsi: "Deskripsi",
+  bahan_kawa: "Bahan Kawat",
+  id_pdam: "ID PDAM"
+
 
 };
 
