@@ -199,7 +199,14 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   kelurah_id: "ID Kelurahan",
   jenis: "Jenis",
   bentuk: "Bentuk",
-  no_telp: "No Telepon"
+  no_telp: "No Telepon",
+  arah: "Arah",
+  tipe: "Tipe",
+  Zona: "Zona",
+  fungsi: "Fungsi",
+  dimensi: "Dimensi"
+  
+
 };
 
 function getPopupFieldLabel(fieldName: string): string {
