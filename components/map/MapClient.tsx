@@ -189,7 +189,6 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   kdpkab: "KDPKAB",
   kdppum: "KDPPUM",
   objectid: "OBJECTID",
-  perimeter: "Perimeter",
   kampung: "Kampung",
   kampung_id: "ID Kampung",
   kelurahan_id: "ID Kelurahan",
