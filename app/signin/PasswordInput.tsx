@@ -21,7 +21,9 @@ export default function PasswordInput() {
         type="button"
         onClick={() => setShowPassword((current) => !current)}
         aria-label={
-          showPassword ? "Sembunyikan password" : "Tampilkan password"
+          showPassword
+            ? "Sembunyikan password"
+            : "Tampilkan password"
         }
       >
         {showPassword ? "Sembunyikan" : "Lihat"}
