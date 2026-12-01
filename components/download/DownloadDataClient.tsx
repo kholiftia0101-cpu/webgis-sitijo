@@ -2,7 +2,6 @@
 
 import JSZip from "jszip";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import shpwrite from "@mapbox/shp-write";
 import {
   ArrowLeft,
@@ -639,56 +638,26 @@ export default function DownloadDataClient({}: {
   return (
     <main className="dd-page">
       <div className="dd-container">
-        <div
-          className="dd-title-row"
-          style={{
-            display: "block",
-            marginBottom: 24,
-          }}
-        >
-          <div>
-            <Link
-              href="/"
-              className="dd-back-home"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                marginBottom: 20,
-                color: "#365779",
-                fontSize: 14,
-                fontWeight: 400,
-                textDecoration: "none",
-              }}
-            >
-              <ArrowLeft size={16} />
-              Kembali ke Beranda
-            </Link>
+        <section className="dd-hero">
+  <div className="dd-hero-content">
+    <span className="dd-hero-eyebrow">
+      SISTEM INFORMASI INFRASTRUKTUR KOTA YOGYAKARTA
+    </span>
 
+    <h1>Download Data Infrastruktur</h1>
 
-            <h1
-              style={{
-                margin: "0 0 8px",
-                color: "#0b3c66",
-                fontSize: 28,
-                lineHeight: 1.25,
-                fontWeight: 700,
-              }}
-            >
-              Download Data Infrastruktur
-            </h1>
-            <p
-              style={{
-                margin: 0,
-                color: "#64748b",
-                fontSize: 15,
-                lineHeight: 1.5,
-              }}
-            >
-              Unduh data infrastruktur berdasarkan kelas dan subkelas dalam format GeoJSON atau Shapefile.
-            </p>
-          </div>
-        </div>
+    <p>
+      Unduh data infrastruktur Kota Yogyakarta berdasarkan
+      kelas dan subkelas dalam format GeoJSON maupun
+      Shapefile untuk kebutuhan analisis dan pengelolaan
+      informasi geospasial.
+    </p>
+  </div>
+
+  <div className="dd-hero-symbol" aria-hidden="true">
+    <Database size={42} />
+  </div>
+</section>
 
         {message && (
           <div
