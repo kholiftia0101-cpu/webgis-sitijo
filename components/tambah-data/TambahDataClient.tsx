@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import {
   ArrowLeft,
   Download,
@@ -213,19 +212,26 @@ export default function TambahDataClient() {
   return (
     <main className="td-page">
       <div className="td-container">
-        <div className="td-heading">
-          <div>
-            <Link href="/" className="td-back">
-              <ArrowLeft size={16} />
-              Kembali ke Beranda
-            </Link>
-            <h1>Tambah Data Infrastruktur</h1>
-            <p>
-              Unduh template Shapefile, lengkapi data melalui aplikasi GIS,
-              kemudian unggah GeoJSON untuk menambahkan data ke SITIJO.
-            </p>
-          </div>
-        </div>
+        <div className="td-hero">
+  <div className="td-hero-copy">
+    <div className="td-hero-kicker">
+      <span className="td-hero-dot" />
+      SISTEM INFORMASI INFRASTRUKTUR KOTA YOGYAKARTA
+    </div>
+
+    <h1>Tambah Data Infrastruktur</h1>
+
+    <p>
+      Integrasikan data infrastruktur melalui proses unggah
+      GeoJSON dan pengelolaan template data secara terstruktur
+      dalam satu sistem informasi terpadu.
+    </p>
+  </div>
+
+  <div className="td-hero-mark" aria-hidden="true">
+    <span>TD</span>
+  </div>
+</div>
 
         <section className="td-card">
           <div className="td-card-title">
