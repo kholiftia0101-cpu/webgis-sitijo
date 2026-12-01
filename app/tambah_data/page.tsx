@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import TambahDataClient from "@/components/tambah-data/TambahDataClient";
-import DataSidebar from "@/components/layout/DataSidebar";
 import Header from "@/components/layout/header";
 import "./tambah-data.css";
 
@@ -13,7 +12,6 @@ export default function TambahDataPage() {
   return (
     <>
       <Header />
-      <DataSidebar />
       <TambahDataClient />
     </>
   );
