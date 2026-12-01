@@ -16,19 +16,15 @@
   padding: 38px 32px 60px;
 }
 
-/* Hero banner */
 .ud-hero {
   position: relative;
-  min-height: 250px;
+  min-height: 190px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
   overflow: hidden;
-
   margin-bottom: 36px;
-  padding: 42px 55px;
-
+  padding: 34px 46px;
   color: white;
   background: linear-gradient(
     115deg,
