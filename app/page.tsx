@@ -422,35 +422,6 @@ return (
       </div>
     </div>
 
-    {/* SOSIAL MEDIA TETAP DI KIRI */}
-    <div className="footer-social-section">
-      <div className="footer-social-heading">
-        <span>STAY CONNECTED</span>
-        <h3>Ikuti Informasi DPUPKP</h3>
-      </div>
-
-      <div className="footer-social-links">
-        <a href="https://www.instagram.com/dpupkpkotajogja/"
-          target="_blank" rel="noopener noreferrer">
-          <span>◎</span> Instagram
-        </a>
-
-        <a href="https://www.youtube.com/@dinaspupkpkotayogyakarta"
-          target="_blank" rel="noopener noreferrer">
-          <span>▶</span> YouTube
-        </a>
-
-        <a href="mailto:puperkim@jogjakota.go.id">
-          <span>✉</span> Email
-        </a>
-
-        <a href="mailto:upik@jogjakota.go.id">
-          <span>☏</span> Pengaduan UPIK
-        </a>
-      </div>
-    </div>
-  </div>
-
   {/* KOLOM KANAN: GOOGLE MAPS */}
   <div className="footer-map-section">
     <div className="footer-map-heading">
