@@ -1,7 +1,7 @@
-
 import type { Metadata } from "next";
-import Header from "@/components/layout/header";
 import TambahDataClient from "@/components/tambah-data/TambahDataClient";
+import DataSidebar from "@/components/layout/DataSidebar";
+import Header from "@/components/layout/header";
 import "./tambah-data.css";
 
 export const metadata: Metadata = {
@@ -11,9 +11,10 @@ export const metadata: Metadata = {
 
 export default function TambahDataPage() {
   return (
-    <main>
+    <>
       <Header />
+      <DataSidebar />
       <TambahDataClient />
-    </main>
+    </>
   );
 }
