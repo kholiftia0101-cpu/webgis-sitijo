@@ -81,22 +81,8 @@ export default async function SigninPage({
                 <label htmlFor="username">
                   Username
                 </label>
-
+              
                 <div className="input-wrapper">
-                  <span className="input-icon">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <circle cx="12" cy="8" r="4" />
-                      <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7" />
-                    </svg>
-                  </span>
-
                   <input
                     type="text"
                     id="username"
