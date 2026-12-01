@@ -230,7 +230,13 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   layer: "Sisi",
   talud: "Talud",
   sisi: "Sisi",
-  sungai: "Sungai"
+  sungai: "Sungai",
+  tinggi_dar: "Tinggi dari Muka Air",
+  tinggi_d_1: "Tinggi dari Dasar Sungai",
+  jarak_rumah: "Jarak Rumah",
+  jenis_talud: "Jenis Talud",
+  lebar_jalan: "Lebar Jalud",
+  lebar_sungai: "Lebar Sungai"
 
 };
 
