@@ -333,7 +333,6 @@ export default function JenisDataClient() {
               <div className="jd-card-image">
                 <img src={asset(meta.icon)} alt="" loading="lazy" />
                 <span className="jd-card-index">{String(index + 1).padStart(2, "0")}</span>
-                <span className="jd-card-open" aria-hidden="true">↗</span>
               </div>
               <div className="jd-card-content">
                 <span className="jd-card-label">KELAS INFRASTRUKTUR</span>
@@ -486,14 +485,11 @@ export default function JenisDataClient() {
         .jd-card{padding:0;overflow:hidden;text-align:left;border:1px solid #e3eaf2;border-radius:14px;background:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(17,43,70,.035);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
         .jd-card:hover{transform:translateY(-4px);border-color:#a8cbd7;box-shadow:0 13px 28px rgba(17,43,70,.11)}
         .jd-card:focus-visible,.jd-close:focus-visible,.jd-modal-footer button:focus-visible{outline:3px solid rgba(20,153,166,.35);outline-offset:3px}
-        .jd-card-image{position:relative;height:142px;overflow:hidden;background:#e9f0f5}
-        .jd-card-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,24,44,.03),rgba(5,24,44,.35))}
-        .jd-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-        .jd-card:hover .jd-card-image img{transform:scale(1.055)}
-        .jd-card-index{position:absolute;z-index:1;top:12px;left:13px;padding:5px 8px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(8,31,53,.55);color:#fff;font-size:10px;font-weight:800;letter-spacing:.7px;backdrop-filter:blur(8px)}
-        .jd-card-open{position:absolute;z-index:1;right:13px;bottom:12px;width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(255,255,255,.17);color:#fff;font-size:17px;transition:background .2s}
-        .jd-card:hover .jd-card-open{background:#168b91}
-        .jd-card-content{padding:16px 17px 14px}
+        .jd-card-image{position:relative;height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+        .jd-card-image img{display:block;width:190px;height:190px;max-width:100%;object-fit:contain;transition:transform .3s ease}
+        .jd-card:hover .jd-card-image img{transform:scale(1.035)}
+        .jd-card-index{position:absolute;z-index:1;top:14px;left:14px;padding:5px 8px;border:1px solid rgba(255,255,255,.45);border-radius:7px;background:rgba(48,67,88,.68);color:#fff;font-size:10px;font-weight:800;letter-spacing:.7px;backdrop-filter:blur(8px)}
+        .jd-card-content{padding:10px 17px 14px}
         .jd-card-label{color:#168b91;font-size:8px;font-weight:800;letter-spacing:1.1px}
         .jd-card-content>strong{display:block;min-height:42px;margin-top:7px;color:#1a304b;font-size:14px;font-weight:750;line-height:1.5}
         .jd-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid #edf1f5}
@@ -556,8 +552,8 @@ export default function JenisDataClient() {
         @keyframes jdFade{from{opacity:0}to{opacity:1}}
         @keyframes jdRise{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
         @media(max-width:1050px){.jd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.jd-modal-content{grid-template-columns:1fr 1fr}.jd-modal-scroll{padding:17px}.jd-panel{padding:16px}}
-        @media(max-width:760px){.jd-page{padding:18px 14px 42px}.jd-intro{min-height:165px;padding:25px 22px}.jd-intro-mark{width:90px;margin-right:0;transform:scale(.78)}.jd-intro h1{font-size:25px}.jd-intro p{font-size:12px}.jd-eyebrow{font-size:8px;letter-spacing:1px}.jd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jd-card-image{height:115px}.jd-card-content{padding:13px}.jd-card-content>strong{font-size:12px}.jd-section-heading{margin-top:27px}.jd-modal{max-height:96vh}.jd-modal-content{grid-template-columns:1fr}.jd-chart-area{height:300px}.jd-modal-header{padding:14px 17px}.jd-modal-scroll{padding:13px}.jd-modal-footer{padding:10px 14px}.jd-modal-footer>span{font-size:7px}}
-        @media(max-width:440px){.jd-intro-mark{display:none}.jd-intro{min-height:155px}.jd-grid{grid-template-columns:1fr 1fr;gap:9px}.jd-card-image{height:92px}.jd-card-content{padding:11px}.jd-card-content>strong{min-height:54px;font-size:11px}.jd-card-footer{align-items:flex-start;flex-direction:column;gap:5px}.jd-subclass-list{grid-template-columns:1fr}.jd-section-heading h2{font-size:18px}.jd-class-count{padding:7px 9px}.jd-modal-header h2{font-size:16px}.jd-panel{padding:14px}.jd-modal-footer>span{max-width:190px;line-height:1.5}}
+        @media(max-width:760px){.jd-page{padding:18px 14px 42px}.jd-intro{min-height:165px;padding:25px 22px}.jd-intro-mark{width:90px;margin-right:0;transform:scale(.78)}.jd-intro h1{font-size:25px}.jd-intro p{font-size:12px}.jd-eyebrow{font-size:8px;letter-spacing:1px}.jd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jd-card-image{height:160px}.jd-card-image img{width:160px;height:160px}.jd-card-content{padding:13px}.jd-card-content>strong{font-size:12px}.jd-section-heading{margin-top:27px}.jd-modal{max-height:96vh}.jd-modal-content{grid-template-columns:1fr}.jd-chart-area{height:300px}.jd-modal-header{padding:14px 17px}.jd-modal-scroll{padding:13px}.jd-modal-footer{padding:10px 14px}.jd-modal-footer>span{font-size:7px}}
+        @media(max-width:440px){.jd-intro-mark{display:none}.jd-intro{min-height:155px}.jd-grid{grid-template-columns:1fr 1fr;gap:9px}.jd-card-image{height:132px}.jd-card-image img{width:132px;height:132px}.jd-card-content{padding:11px}.jd-card-content>strong{min-height:54px;font-size:11px}.jd-card-footer{align-items:flex-start;flex-direction:column;gap:5px}.jd-subclass-list{grid-template-columns:1fr}.jd-section-heading h2{font-size:18px}.jd-class-count{padding:7px 9px}.jd-modal-header h2{font-size:16px}.jd-panel{padding:14px}.jd-modal-footer>span{max-width:190px;line-height:1.5}}
         @media(prefers-reduced-motion:reduce){.jd-card,.jd-card-image img,.jd-overlay,.jd-modal{animation:none;transition:none}}
       `}</style>
     </main>
