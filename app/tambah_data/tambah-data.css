@@ -408,3 +408,178 @@
     grid-template-columns: 1fr;
   }
 }
+/* =========================================
+   TAMBAH DATA - SITIJO MODERN DESIGN
+========================================= */
+
+.td-page {
+  background: #f5f7fa;
+  color: #243447;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.td-container {
+  max-width: 1500px;
+  padding: 38px 32px 60px;
+}
+
+/* HERO BANNER */
+
+.td-hero {
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+
+  margin-bottom: 36px;
+  padding: 42px 55px;
+
+  color: #fff;
+  background: linear-gradient(
+    115deg,
+    #0b2443 0%,
+    #103d66 55%,
+    #116478 100%
+  );
+
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(15, 48, 80, 0.13);
+}
+
+.td-hero::before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  right: 10%;
+  top: -330px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.025),
+    0 0 0 75px rgba(255, 255, 255, 0.025);
+}
+
+.td-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.td-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+
+  color: #8fe3df;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.td-hero-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+
+  border-radius: 50%;
+  background: #39c8b7;
+  box-shadow: 0 0 12px #39c8b7;
+}
+
+.td-hero h1 {
+  margin: 0 0 12px;
+  color: #fff;
+
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.td-hero p {
+  max-width: 760px;
+  margin: 0;
+
+  color: #d4e2ef;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.td-hero-mark {
+  position: relative;
+  z-index: 2;
+  flex: none;
+
+  width: 112px;
+  height: 112px;
+
+  display: grid;
+  place-items: center;
+
+  color: #fff;
+  background: linear-gradient(145deg, #20b7b2, #087b91);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 28px;
+
+  transform: rotate(-8deg);
+
+  box-shadow:
+    0 0 0 15px rgba(255, 255, 255, 0.06),
+    0 0 0 30px rgba(255, 255, 255, 0.035);
+}
+
+.td-hero-mark span {
+  font-size: 32px;
+  font-weight: 800;
+  transform: rotate(8deg);
+}
+
+/* CONTENT CARDS */
+
+.td-card {
+  border-color: #e1e7ef;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(24, 54, 91, 0.045);
+}
+
+.td-card-title h2 {
+  font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .td-container {
+    padding: 22px 14px 40px;
+  }
+
+  .td-hero {
+    min-height: 210px;
+    padding: 30px 24px;
+    border-radius: 14px;
+  }
+
+  .td-hero h1 {
+    font-size: 27px;
+  }
+
+  .td-hero p {
+    font-size: 12px;
+  }
+
+  .td-hero-kicker {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .td-hero-mark {
+    display: none;
+  }
+}
