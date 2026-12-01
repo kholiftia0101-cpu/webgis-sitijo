@@ -182,7 +182,156 @@ return (
           </details>
         )}
       </section>
-    
+      
+      <section
+        className="section external"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.05fr)",
+          gap: "48px",
+          alignItems: "center",
+          paddingTop: "65px",
+          paddingBottom: "65px",
+        }}
+      >
+        <div className="external-heading">
+          <span className="section-kicker">
+            WEBSITE DPUPKP KOTA YOGYAKARTA
+          </span>
+      
+          <h2>
+            Ketersediaan Website di DPUPKP Kota Yogyakarta
+          </h2>
+      
+          <p style={{
+            color: "#718096",
+            fontSize: "15px",
+            lineHeight: 1.8,
+            marginTop: "14px",
+          }}>
+            Akses berbagai layanan informasi dan sistem pendukung
+            infrastruktur yang dikelola oleh DPUPKP Kota Yogyakarta.
+          </p>
+        </div>
+      
+        <div
+          className="external-links"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "12px",
+          }}
+        >
+          {[
+            {
+              code: "L",
+              name: "LINTAS",
+              description: "Layanan Informasi Jembatan Kota Yogyakarta",
+              url: "https://lintas.geo-ai.id",
+              color: "#EAF2F9",
+            },
+            {
+              code: "D",
+              name: "WEBSITE DPUPKP",
+              description: "Dinas Pekerjaan Umum Perumahan dan Kawasan Permukiman",
+              url: "https://pu.jogjakota.go.id",
+              color: "#FFF5D5",
+            },
+            {
+              code: "P",
+              name: "YOGYAPSU",
+              description: "Sistem Informasi PSU Perumahan",
+              url: "https://yogyapsu.vercel.app",
+              color: "#EAF4EF",
+            },
+      
+            // SIBANGJO hanya tampil jika pengguna sudah login
+            ...(isLoggedIn
+              ? [
+                  {
+                    code: "S",
+                    name: "SIBANGJO",
+                    description: "Sistem Informasi Bangunan dan Infrastruktur",
+                    url: "https://sibangjo.vercel.app/",
+                    color: "#EAF2F9",
+                  },
+                ]
+              : []),
+          ].map((site) => (
+            <a
+              key={site.name}
+              href={site.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="external-link-card"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "16px",
+                padding: "17px 19px",
+                minHeight: "82px",
+                background: "#FFFFFF",
+                border: "1px solid #E2E8F0",
+                borderRadius: "15px",
+                textDecoration: "none",
+                transition: "all .2s ease",
+              }}
+            >
+              <span
+                style={{
+                  width: "46px",
+                  height: "46px",
+                  minWidth: "46px",
+                  display: "grid",
+                  placeItems: "center",
+                  borderRadius: "12px",
+                  background: site.color,
+                  color: "#123354",
+                  fontSize: "20px",
+                  fontWeight: 800,
+                }}
+              >
+                {site.code}
+              </span>
+      
+              <span style={{ flex: 1, minWidth: 0 }}>
+                <strong
+                  style={{
+                    display: "block",
+                    color: "#173B5D",
+                    fontSize: "14px",
+                    fontWeight: 700,
+                    marginBottom: "5px",
+                  }}
+                >
+                  {site.name}
+                </strong>
+      
+                <span
+                  style={{
+                    display: "block",
+                    color: "#718096",
+                    fontSize: "12px",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {site.description}
+                </span>
+              </span>
+      
+              <span
+                style={{
+                  color: "#B58A00",
+                  fontSize: "21px",
+                  fontWeight: 600,
+                }}
+              >
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="facts">
         <div className="section-heading">
           <span className="section-kicker">
@@ -289,39 +438,6 @@ return (
       </div>
     </div>
     
-  <section className="section external">
-        <div>
-          <span className="section-kicker">
-            WEBSITE DPUPKP KOTA YOGYAKARTA
-          </span>
-          <h2>
-            Ketersediaan Website di DPUPKP Kota Yogyakarta
-          </h2>
-        </div>
-        <div className="external-links">
-          <a
-            href="https://lintas.geo-ai.id"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LINTAS — Layanan Informasi Jembatan Kota Yogyakarta ↗
-          </a>
-          <a
-            href="https://pu.jogjakota.go.id"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Website DPUPKP Kota Yogyakarta ↗
-          </a>
-          <a
-            href="https://yogyapsu.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            YOGYAPSU — Sistem Informasi PSU Perumahan ↗
-          </a>
-        </div>
-      </section>
     </div> {/* Penutup footer-info-column */}
 
   {/* KOLOM KANAN: GOOGLE MAPS */}
