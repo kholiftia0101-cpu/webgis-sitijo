@@ -21,7 +21,7 @@ const groups: Group[] = [
   { id:"jaringan_jalan", name:"Jaringan Jalan", layers:[{id:"jalan_kota",name:"Jalan Kota"},{id:"jalan_lingkungan",name:"Jalan Lingkungan"},{id:"jalan_inspeksi",name:"Jalan Inspeksi"},{id:"jalur_pemandu",name:"Jalur Pemandu"},{id:"jembatan",name:"Jembatan"},{id:"rumija",name:"Rumija"},{id:"trotoar",name:"Trotoar"}]},
   { id:"jaringan_listrik", name:"Jaringan Listrik", layers:[{id:"tegangan_menengah",name:"Jaringan Kabel Listrik Tegangan Menengah"},{id:"tegangan_rendah",name:"Jaringan Kabel Listrik Tegangan Rendah"},{id:"rumah_kabel",name:"Rumah Kabel"},{id:"tiang_listrik",name:"Tiang Listrik"},{id:"trafo_listrik",name:"Trafo Listrik"}]},
   { id:"jaringan_pdam", name:"Jaringan Perusahaan Daerah Air Minum", layers:[{id:"jaringan_pdam",name:"Jaringan Perusahaan Daerah Air Minum"}]},
-  { id:"sungai", name:"Sungai", layers:[{id:"sungai",name:"Sungai"},{id:"talud_sungai",name:"Talud Sungai"}]},
+  { id:"sungai", name:"Sungai", layers:[{id:"sungai",name:"Sungai"},{id:"talud_code",name:"Talud Sungai Code"},{id:"titik_talud_sungai",name:"Titik Talud Sungai"}]},
 ];
 
 const baseLayers = [
@@ -222,8 +222,10 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   id_pdam: "ID PDAM",
   name: "Nama",
   no_rmj: "No Rumija",
-  easting_co: "x",
-  northing_c: "y"
+  easting_co: "Koordinat X",
+  northing_c: "Koordinat Y",
+  panjang_se: "Panjang",
+  klasifikas: "Klasifikasi",
 
 };
 
