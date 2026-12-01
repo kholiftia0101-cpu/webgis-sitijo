@@ -1,5 +1,7 @@
+
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/session";
+import Header from "@/components/layout/header";
 import DownloadDataClient from "@/components/download/DownloadDataClient";
 import "./download.css";
 
@@ -13,9 +15,12 @@ export default async function DownloadPage() {
   }
 
   return (
-    <DownloadDataClient
-      username={user.username}
-      unit={user.unit}
-    />
+    <main>
+      <Header />
+      <DownloadDataClient
+        username={user.username}
+        unit={user.unit}
+      />
+    </main>
   );
 }
