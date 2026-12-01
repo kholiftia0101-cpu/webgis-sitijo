@@ -226,6 +226,11 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   northing_c: "Koordinat Y",
   panjang_se: "Panjang",
   klasifikas: "Klasifikasi",
+  sta: "STA",
+  layer: "Sisi",
+  talud: "Talud",
+  sisi: "Sisi",
+  sungai: "Sungai"
 
 };
 
