@@ -136,36 +136,51 @@ return (
         </div>
       </section>
       <section className="section department-section">
-        <div className="section-heading">
-          <span className="section-kicker">
-            BIDANG TERKAIT
-          </span>
-          <h2>Data Infrastruktur pada WEBGIS SITIJO</h2>
-          <p>
-            Telusuri bidang-bidang yang berkaitan dengan
-            penyajian data geospasial pada Sistem Informasi
-            Infrastruktur Kota Yogyakarta (SITIJO).
-          </p>
+        <div className="department-heading">
+          <div className="department-heading-copy">
+            <h2>
+              <span className="department-heading-label">BIDANG TERKAIT</span>
+              <span className="department-heading-title">
+                Data Infrastruktur pada <span>SITIJO</span>
+              </span>
+            </h2>
+            <p>
+              Telusuri bidang-bidang yang berkaitan dengan penyajian data geospasial pada
+              Sistem Informasi Infrastruktur Kota Yogyakarta (SITIJO).
+            </p>
+          </div>
         </div>
+
         <div className="department-grid">
-          {departments.map(([img, label]) => (
-            <article
-              className="department-card"
-              key={label}
-            >
-              <img src={asset(img)} alt="" />
+          {departments.slice(0, 4).map(([img, label]) => (
+            <article className="department-card" key={label}>
+              <div className="department-image-wrap">
+                <img src={asset(img)} alt="" loading="lazy" />
+              </div>
               <h3>{label}</h3>
             </article>
           ))}
         </div>
-        <div className="center">
-          <Link
-            href={protectedHref("/jenisdata")}
-            className="outline-button"
-          >
-            Lihat Semua
-          </Link>
-        </div>
+
+        {departments.length > 4 && (
+          <details className="department-more">
+            <summary className="department-toggle">
+              <span className="department-toggle-collapsed">Lihat Semua</span>
+              <span className="department-toggle-expanded">Tampilkan Lebih Sedikit</span>
+              <span className="department-toggle-icon" aria-hidden="true">→</span>
+            </summary>
+            <div className="department-grid department-grid-extra">
+              {departments.slice(4).map(([img, label]) => (
+                <article className="department-card" key={label}>
+                  <div className="department-image-wrap">
+                    <img src={asset(img)} alt="" loading="lazy" />
+                  </div>
+                  <h3>{label}</h3>
+                </article>
+              ))}
+            </div>
+          </details>
+        )}
       </section>
       
       <section
