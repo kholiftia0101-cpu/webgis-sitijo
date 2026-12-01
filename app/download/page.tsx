@@ -17,7 +17,7 @@ export default async function DownloadPage() {
   return (
     <>
       <Header />
-      <DataSidebar variant="page" />
+      <DataSidebar />
       <DownloadDataClient
         username={user.username}
         unit={user.unit}
