@@ -12,11 +12,11 @@ type KelasData = {
 };
 
 const asset = (name: string) =>
-  `${process.env.NEXT_PUBLIC_ASSET_BASE || "https://sitijo-assets.ruli-andaru.workers.dev"}/assets/${name}`;
+  `${process.env.NEXT_PUBLIC_ASSET_BASE || "https://sitijo-assets.ruli-andaru.workers.dev"}/assets/jenis_data/${name}`;
 
 const dataManual: Record<string, KelasData> = {
   "Atribut Jalan": {
-    icon: "atribut_jalan.jpg",
+    icon: "01-atribut-jalan.png",
     desc: "Atribut Jalan merupakan fasilitas penunjang di sepanjang area jalan yang mencakup cermin jalan, kamera pengawas, lampu jalan, lampu lalu lintas, dan rambu lalu lintas.",
     subkelas: [
       "Cermin Jalan",
@@ -38,7 +38,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   Bangunan: {
-    icon: "bangunan.jpg",
+    icon: "02-bangunan.png",
     desc: "Berdasarkan Peraturan Pemerintah Republik Indonesia Nomor 16 Tahun 2021 tentang Peraturan Pelaksanaan Undang-Undang Nomor 28 Tahun 2002 tentang Bangunan Gedung, bahwa bangunan gedung merupakan wujud fisik hasil pekerjaan konstruksi yang menyatu dengan tempat kedudukannya, sebagian atau seluruhnya berada di atas dan/atau di dalam tanah dan/atau di air, yang berfungsi sebagai tempat manusia melakukan kegiatannya, baik untuk hunian atau tempat tinggal, kegiatan keagamaan, kegiatan usaha, kegiatan sosial dan budaya, maupun kegiatan khusus.",
     subkelas: ["Bangunan", "Pembangunan Gedung", "Rusunawa"],
     chartData: [99.93, 0.06, 0],
@@ -46,7 +46,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   Halte: {
-    icon: "halte.jpg",
+    icon: "03-halte.png",
     desc: "Berdasarkan Peraturan Menteri Perhubungan Republik Indonesia Nomor PM 15 Tahun 2019 tentang Penyelenggaraan Angkutan Orang dengan Kendaraan Bermotor Umum dalam Trayek, bahwa halte adalah tempat persinggahan atau rambu pemberhentian angkutan umum yang dilalui oleh setiap trayek yang melayani angkutan secara terus menerus serta berhenti pada tempat untuk menaikkan dan menurunkan penumpang yang telah ditetapkan untuk angkutan perkotaan.",
     subkelas: ["Titik Halte", "Jalur Halte Trans"],
     chartData: [100, 100],
@@ -54,7 +54,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   "Infrastruktur Pendukung": {
-    icon: "utilitas_pendukung.jpg",
+    icon: "04-infrastruktur-pendukung.png",
     desc: "Infrastruktur Pendukung merupakan fasilitas penunjang infrastruktur yang mencakup hidran, rantai pasok, reklame, dan titik bench mark.",
     subkelas: [
       "Hidran",
@@ -74,7 +74,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   "Jaringan Drainase": {
-    icon: "jaringan_drainase.png",
+    icon: "05-jaringan-drainase.png",
     desc: "Berdasarkan Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat Republik Indonesia Nomor 12/PRT/M/2014 tentang Penyelenggaraan Sistem Drainase Perkotaan, bahwa sistem drainase perkotaan adalah satu kesatuan sistem teknis dan non teknis dari prasarana dan sarana drainase perkotaan. Prasarana drainase adalah lengkungan atau saluran air di permukaan atau di bawah tanah, baik yang terbentuk secara alami maupun dibuat oleh manusia, yang berfungsi menyalurkan kelebihan air dari suatu kawasan ke badan air penerima.",
     subkelas: [
       "Inlet",
@@ -94,7 +94,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   "Jaringan Fiber Optik": {
-    icon: "jaringan_fo.jpg",
+    icon: "06-jaringan-fiber-optik.png",
     desc: "Jaringan Fiber Optik merupakan teknologi transmisi data yang menggunakan bahan serat kaca atau plastik untuk mentransmisikan sinyal cahaya dari satu lokasi ke lokasi lainnya yang mencakup kabel fiber optik, manhole fiber optik, dan tiang fiber optik.",
     subkelas: [
       "Kabel Fiber Optik",
@@ -106,7 +106,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   "Jaringan Instalasi Pengolahan Air Limbah": {
-    icon: "jaringan_ipal.jpg",
+    icon: "07-jaringan-ipal.png",
     desc: "Berdasarkan Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat Republik Indonesia Nomor 4/PRT/M/2017 tentang Penyelenggaraan Sistem Pengelolaan Air Limbah Domestik (SPALD), bahwa sistem pengelolaan air limbah domestik adalah serangkaian kegiatan pengelolaan air limbah domestik dalam satu kesatuan dengan prasarana dan sarana pengelolaan air limbah domestik.",
     subkelas: [
       "Manhole Saluran Air Limbah",
@@ -124,7 +124,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   "Jaringan Jalan": {
-    icon: "jaringan_jalan.jpg",
+    icon: "08-jaringan-jalan.png",
     desc: "Berdasarkan Undang-Undang Republik Indonesia Nomor 38 Tahun 2004 tentang Jalan, bahwa jalan adalah prasarana transportasi darat yang meliputi segala bagian jalan, termasuk bangunan pelengkap dan perlengkapannya yang diperuntukkan bagi lalu lintas, yang berada pada permukaan tanah, di atas permukaan tanah, di bawah permukaan tanah dan/atau air, serta di atas permukaan air, kecuali jalan kereta api, jalan lori, dan jalan kabel.",
     subkelas: [
       "Jembatan",
@@ -148,7 +148,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   "Jaringan Listrik": {
-    icon: "jaringan_listrik.jpg",
+    icon: "09-jaringan-listrik.png",
     desc: "Berdasarkan Peraturan Menteri Energi dan Sumber Daya Mineral Republik Indonesia Nomor 20 Tahun 2020 tentang Aturan Jaringan Sistem Tenaga Listrik (Grid Code), bahwa sistem tenaga listrik adalah suatu rangkaian dalam tenaga listrik yang berfungsi untuk menyalurkan tenaga listrik dari pembangkit tenaga listrik ke konsumen tenaga listrik.",
     subkelas: [
       "Jaringan Kabel Listrik Tegangan Menengah",
@@ -168,7 +168,7 @@ const dataManual: Record<string, KelasData> = {
   },
 
   "Jaringan Perusahaan Daerah Air Minum": {
-    icon: "jaringan_pdam.jpg",
+    icon: "10-jaringan-pdam.png",
     desc: "Berdasarkan Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat Republik Indonesia Nomor 4 Tahun 2020 tentang Prosedur Operasional Standar Penyelenggaraan Sistem Penyediaan Air Minum, bahwa sistem penyediaan air minum merupakan satu kesatuan sarana dan prasarana penyediaan air minum yang mengikuti proses dasar manajemen untuk penyediaan air minum kepada masyarakat.",
     subkelas: [
       "Jaringan Perusahaan Daerah Air Minum",
@@ -178,16 +178,13 @@ const dataManual: Record<string, KelasData> = {
   },
 
   Sungai: {
-    icon: "sungai.jpg",
+    icon: "11-sungai.png",
     desc: "Berdasarkan Peraturan Pemerintah Republik Indonesia Nomor 38 Tahun 2011 tentang Sungai, bahwa sungai adalah alur atau wadah air alami dan/atau buatan berupa jaringan pengaliran air beserta air di dalamnya, mulai dari hulu sampai muara, dengan dibatasi kanan dan kiri oleh garis sempadan.",
     subkelas: ["Sungai","Talud Sungai Code","Titik Talud Sungai"],
     chartData: [100, 100, 100],
     jumlahData: ["49 km","13.83 km","643 Fitur"],
   },
 };
-
-
-
 
 export default function JenisDataClient() {
   const [selectedKelas, setSelectedKelas] = useState<string | null>(null);
