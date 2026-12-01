@@ -456,7 +456,8 @@ return (
           </a>
         </div>
       </section>
-    
+    </div> {/* Penutup footer-info-column */}
+
   {/* KOLOM KANAN: GOOGLE MAPS */}
   <div className="footer-map-section">
     <div className="footer-map-heading">
@@ -497,8 +498,6 @@ return (
     </a>
   </div>
 </footer>
-
-
     </main>
   );
 }
