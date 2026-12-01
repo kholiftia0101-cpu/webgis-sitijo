@@ -20,14 +20,16 @@ const dataManual: Record<string, KelasData> = {
     desc: "Atribut Jalan merupakan fasilitas penunjang di sepanjang area jalan yang mencakup cermin jalan, kamera pengawas, lampu jalan, lampu lalu lintas, dan rambu lalu lintas.",
     subkelas: [
       "Cermin Jalan",
+      "High Mes Tower",
       "Kamera Pengawas",
       "Lampu Jalan",
       "Lampu Lalu Lintas",
       "Rambu Lalu Lintas",
     ],
-    chartData: [8.7, 8.7, 100, 26.09, 26.09],
+    chartData: [8.7, 100, 8.7, 100, 26.09, 26.09],
     jumlahData: [
       "25 Fitur",
+      "10 Fitur",
       "29 Fitur",
       "9290 Fitur",
       "517 Fitur",
@@ -56,13 +58,15 @@ const dataManual: Record<string, KelasData> = {
     desc: "Infrastruktur Pendukung merupakan fasilitas penunjang infrastruktur yang mencakup hidran, rantai pasok, reklame, dan titik bench mark.",
     subkelas: [
       "Hidran",
+      "Papan Tanah Negara",
       "Rantai Pasok",
       "Reklame",
       "Titik Bench Mark",
     ],
-    chartData: [8.7, 100, 26.09, 26.09],
+    chartData: [8.7, 100, 100, 26.09, 26.09],
     jumlahData: [
       "6 Fitur",
+      "35 Fitur",
       "183 Fitur",
       "294 Fitur",
       "70 Fitur",
@@ -77,13 +81,15 @@ const dataManual: Record<string, KelasData> = {
       "Manhole Drainase",
       "Sumur Resapan",
       "Zona Drainase",
+      "Saluran Air Hujan",
     ],
-    chartData: [26.09, 26.09, 100, 100],
+    chartData: [26.09, 26.09, 100, 100, 100],
     jumlahData: [
       "7865 Fitur",
       "3363 Fitur",
       "2443 Fitur",
       "387 km",
+      "11,150 Fitur",
     ],
   },
 
@@ -126,14 +132,18 @@ const dataManual: Record<string, KelasData> = {
       "Jalan Kota",
       "Jalur Pemandu",
       "Trotoar",
+      "Jalan Inspeksi",
+      "Rumija",
     ],
-    chartData: [100, 100, 100, 26.09, 100],
+    chartData: [100, 100, 100, 26.09, 100, 100, 100],
     jumlahData: [
       "54 Fitur",
       "594 km",
       "230 km",
       0,
       0,
+      "38.92 km",
+      "221 Fitur"
     ],
   },
 
@@ -170,9 +180,9 @@ const dataManual: Record<string, KelasData> = {
   Sungai: {
     icon: "sungai.jpg",
     desc: "Berdasarkan Peraturan Pemerintah Republik Indonesia Nomor 38 Tahun 2011 tentang Sungai, bahwa sungai adalah alur atau wadah air alami dan/atau buatan berupa jaringan pengaliran air beserta air di dalamnya, mulai dari hulu sampai muara, dengan dibatasi kanan dan kiri oleh garis sempadan.",
-    subkelas: ["Sungai"],
-    chartData: [100],
-    jumlahData: ["49 km"],
+    subkelas: ["Sungai","Talud Sungai Code","Titik Talud Sungai"],
+    chartData: [100, 100, 100],
+    jumlahData: ["49 km","13.83 km","643 Fitur"],
   },
 };
 
