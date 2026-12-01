@@ -219,8 +219,11 @@ const POPUP_FIELD_ALIASES: Record<string, string> = {
   id_tr: "ID TR",
   deskripsi: "Deskripsi",
   bahan_kawa: "Bahan Kawat",
-  id_pdam: "ID PDAM"
-
+  id_pdam: "ID PDAM",
+  name: "Nama",
+  no_rmj: "No Rumija",
+  easting_co: "x",
+  northing_c: "y"
 
 };
 
