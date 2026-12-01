@@ -1875,3 +1875,188 @@ html {
   .home .footer { padding:42px 18px 0; }
 }
 @media(prefers-reduced-motion:reduce) { .home * {animation:none!important;transition:none!important} }
+
+/* =============================================
+   BERANDA SITIJO — BIDANG TERKAIT
+   Kartu landscape ringkas seperti referensi
+============================================= */
+.home .department-section {
+  background: #edf5fd;
+  padding: 48px clamp(22px, 3.2vw, 60px) 54px;
+}
+.home .department-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 28px;
+}
+.home .department-heading-copy { min-width: 0; }
+.home .department-heading h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #082b52;
+  font-size: clamp(23px, 2.5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.7px;
+}
+.home .department-heading-label {
+  display: inline-block;
+  padding-left: 12px;
+  border-left: 5px solid #082b52;
+  font-weight: 850;
+}
+.home .department-heading-title { font-weight: 650; }
+.home .department-heading-title span { color: #f2b705; font-weight: 850; }
+.home .department-heading p {
+  max-width: 1050px;
+  margin: 0;
+  color: #64758b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.home .department-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: none;
+  min-height: 40px;
+  padding: 9px 20px;
+  border: 1px solid #e5b51e;
+  border-radius: 999px;
+  background: transparent;
+  color: #c99700;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.home .department-toggle:hover {
+  background: #f5bd28;
+  color: #082b52;
+  transform: translateY(-2px);
+}
+.home .department-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.home .department-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 205px;
+  padding: 20px 16px 18px;
+  border: 1px solid #e6edf5;
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(18, 48, 79, .06);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.home .department-card:hover {
+  transform: translateY(-4px);
+  border-color: #c8d8e8;
+  box-shadow: 0 12px 24px rgba(18, 48, 79, .10);
+}
+.home .department-image-wrap {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  flex: none;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eeeeef;
+}
+.home .department-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+}
+.home .department-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 3px;
+  color: #082b52;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+@media (max-width: 1050px) {
+  .home .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .home .department-section { padding: 44px 18px; }
+  .home .department-heading { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 22px; }
+  .home .department-heading h2 { font-size: 22px; gap: 7px; }
+  .home .department-heading p { font-size: 12px; }
+  .home .department-toggle { align-self: flex-end; }
+  .home .department-grid { gap: 12px; }
+  .home .department-card { min-height: 165px; padding: 14px 9px 12px; border-radius: 16px; }
+  .home .department-image-wrap { width: 88px; height: 88px; margin-bottom: 9px; }
+  .home .department-card h3 { min-height: 40px; font-size: 11px; }
+}
+
+/* BIDANG TERKAIT: tombol Lihat Semua tanpa JavaScript */
+.home .department-section {
+  position: relative;
+}
+.home .department-more {
+  position: static;
+  margin-top: 0;
+}
+.home .department-more > summary {
+  position: absolute;
+  top: 95px;
+  right: clamp(22px, 3.2vw, 60px);
+  list-style: none;
+}
+.home .department-more > summary::-webkit-details-marker {
+  display: none;
+}
+.home .department-more > summary::marker {
+  content: "";
+}
+.home .department-toggle-expanded {
+  display: none;
+}
+.home .department-more[open] .department-toggle-collapsed {
+  display: none;
+}
+.home .department-more[open] .department-toggle-expanded {
+  display: inline;
+}
+.home .department-more[open] .department-toggle-icon {
+  transform: rotate(-90deg);
+}
+.home .department-toggle-icon {
+  display: inline-block;
+  transition: transform .2s ease;
+}
+.home .department-grid-extra {
+  margin-top: 20px;
+}
+@media (max-width: 650px) {
+  .home .department-more > summary {
+    position: static;
+    width: fit-content;
+    margin: 0 0 18px auto;
+  }
+  .home .department-grid-extra {
+    margin-top: 12px;
+  }
+}
