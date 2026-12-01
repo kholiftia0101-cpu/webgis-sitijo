@@ -350,6 +350,7 @@ return (
       
 
 <footer className="footer">
+  
   {/* KOLOM KIRI: SELURUH INFORMASI */}
   <div className="footer-info-column">
     <div className="footer-top">
@@ -421,7 +422,41 @@ return (
         </div>
       </div>
     </div>
-
+    
+  <section className="section external">
+        <div>
+          <span className="section-kicker">
+            WEBSITE DPUPKP KOTA YOGYAKARTA
+          </span>
+          <h2>
+            Ketersediaan Website di DPUPKP Kota Yogyakarta
+          </h2>
+        </div>
+        <div className="external-links">
+          <a
+            href="https://lintas.geo-ai.id"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LINTAS — Layanan Informasi Jembatan Kota Yogyakarta ↗
+          </a>
+          <a
+            href="https://pu.jogjakota.go.id"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Website DPUPKP Kota Yogyakarta ↗
+          </a>
+          <a
+            href="https://yogyapsu.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YOGYAPSU — Sistem Informasi PSU Perumahan ↗
+          </a>
+        </div>
+      </section>
+    
   {/* KOLOM KANAN: GOOGLE MAPS */}
   <div className="footer-map-section">
     <div className="footer-map-heading">
