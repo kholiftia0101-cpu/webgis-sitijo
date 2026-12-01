@@ -29,7 +29,7 @@ const baseLayers = [
   {id:"topo",name:"ESRI World Topographic",url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",attribution:"Tiles © Esri — Source: Esri, USGS, NOAA"},
   {id:"street",name:"ESRI World Street Map",url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",attribution:"Tiles © Esri, HERE, Garmin, OpenStreetMap contributors"},
   {id:"osm",name:"Open Street Map",url:"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",attribution:"© OpenStreetMap contributors"},
-  {id:"ortho",name:"Orthophoto 2023",url:"https://sitijo.wuaze.com/assets/ortho/{z}/{x}/{y}.png",attribution:"© Orthophoto 2023",minZoom:17,maxZoom:20},
+  {id: "ortho",name: "Orthophoto 2023",url: "https://web-pupr.s3.ap-southeast-2.amazonaws.com/ortho2/{z}/{x}/{y}.png",attribution: "© Orthophoto 2023",minZoom: 13,maxZoom: 21},
 ];
 
 function CoordinateControl({onCoordinate}:{onCoordinate:(lat:string,lng:string)=>void}) {
@@ -920,7 +920,7 @@ function MapControls({onFit,onLocate,baseId,onBaseChange,basemapOpen,onBasemapTo
     topo:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/10/510/510",
     street:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/10/510/510",
     osm:"https://tile.openstreetmap.org/10/510/510",
-    ortho:"https://sitijo.wuaze.com/assets/ortho/17/65432/65432.png"
+    ortho: "https://web-pupr.s3.ap-southeast-2.amazonaws.com/ortho2/17/65432/65432.png"
   };
   return <>
     <div className="leaflet-top leaflet-right sitijo-map-controls">
