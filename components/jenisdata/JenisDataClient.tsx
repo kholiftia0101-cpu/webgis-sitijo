@@ -459,8 +459,8 @@ export default function JenisDataClient() {
       )}
 
       <style jsx>{`
-        .jd-page{min-height:100%;padding:34px 28px 64px;background:#f4f7fb;color:#172b45;font-family:Inter,"Segoe UI",Arial,sans-serif}
-        .jd-shell{max-width:1440px;margin:0 auto}
+        .jd-page{min-height:100%;padding:34px 48px 64px;background:#f4f7fb;color:#172b45;font-family:Inter,"Segoe UI",Arial,sans-serif}
+        .jd-shell{max-width:1360px;margin:0 auto}
         .jd-intro{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:190px;padding:34px 46px;overflow:hidden;border-radius:18px;background:linear-gradient(115deg,#071b34 0%,#0d345c 58%,#12617a 100%);box-shadow:0 14px 34px rgba(13,43,74,.15)}
         .jd-intro:after{content:"";position:absolute;width:430px;height:430px;right:9%;top:-310px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.025)}
         .jd-intro-copy{position:relative;z-index:1;max-width:760px}
@@ -551,7 +551,7 @@ export default function JenisDataClient() {
         .jd-modal-footer button b{padding-left:8px;color:#168b91;font-size:14px}
         @keyframes jdFade{from{opacity:0}to{opacity:1}}
         @keyframes jdRise{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-        @media(max-width:1050px){.jd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.jd-modal-content{grid-template-columns:1fr 1fr}.jd-modal-scroll{padding:17px}.jd-panel{padding:16px}}
+        @media(max-width:1050px){.jd-page{padding:28px 28px 52px}.jd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.jd-modal-content{grid-template-columns:1fr 1fr}.jd-modal-scroll{padding:17px}.jd-panel{padding:16px}}
         @media(max-width:760px){.jd-page{padding:18px 14px 42px}.jd-intro{min-height:165px;padding:25px 22px}.jd-intro-mark{width:90px;margin-right:0;transform:scale(.78)}.jd-intro h1{font-size:25px}.jd-intro p{font-size:12px}.jd-eyebrow{font-size:8px;letter-spacing:1px}.jd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jd-card-image{height:160px}.jd-card-image img{width:160px;height:160px}.jd-card-content{padding:13px}.jd-card-content>strong{font-size:12px}.jd-section-heading{margin-top:27px}.jd-modal{max-height:96vh}.jd-modal-content{grid-template-columns:1fr}.jd-chart-area{height:300px}.jd-modal-header{padding:14px 17px}.jd-modal-scroll{padding:13px}.jd-modal-footer{padding:10px 14px}.jd-modal-footer>span{font-size:7px}}
         @media(max-width:440px){.jd-intro-mark{display:none}.jd-intro{min-height:155px}.jd-grid{grid-template-columns:1fr 1fr;gap:9px}.jd-card-image{height:132px}.jd-card-image img{width:132px;height:132px}.jd-card-content{padding:11px}.jd-card-content>strong{min-height:54px;font-size:11px}.jd-card-footer{align-items:flex-start;flex-direction:column;gap:5px}.jd-subclass-list{grid-template-columns:1fr}.jd-section-heading h2{font-size:18px}.jd-class-count{padding:7px 9px}.jd-modal-header h2{font-size:16px}.jd-panel{padding:14px}.jd-modal-footer>span{max-width:190px;line-height:1.5}}
         @media(prefers-reduced-motion:reduce){.jd-card,.jd-card-image img,.jd-overlay,.jd-modal{animation:none;transition:none}}
