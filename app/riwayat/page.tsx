@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Header from "@/components/layout/header";
 import "./riwayat.css";
 
 type LogItem = {
@@ -38,28 +38,21 @@ export default function RiwayatPage() {
       if (from) params.set("from", from);
       if (to) params.set("to", to);
 
-      const response = await fetch(
-        `/api/riwayat?${params.toString()}`,
-        {
-          cache: "no-store",
-        }
-      );
+      const response = await fetch(`/api/riwayat?${params.toString()}`, {
+        cache: "no-store",
+      });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Gagal mengambil data."
-        );
+        throw new Error(result.message || "Gagal mengambil data.");
       }
 
       setData(result.data || []);
       setPage(1);
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Terjadi kesalahan."
+        err instanceof Error ? err.message : "Terjadi kesalahan."
       );
     } finally {
       setLoading(false);
@@ -91,25 +84,21 @@ export default function RiwayatPage() {
     );
   }, [data, search]);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredData.length / pageSize)
-  );
-
+  const totalPages = Math.max(1, Math.ceil(filteredData.length / pageSize));
   const currentPage = Math.min(page, totalPages);
 
   const pageData = filteredData.slice(
     (currentPage - 1) * pageSize,
     currentPage * pageSize
   );
-  
+
   function formatDate(value: string | null) {
     if (!value) return "-";
-  
+
     const date = new Date(value);
-  
+
     if (Number.isNaN(date.getTime())) return value;
-  
+
     return date.toLocaleString("id-ID", {
       timeZone: "Asia/Jakarta",
       day: "2-digit",
@@ -121,7 +110,6 @@ export default function RiwayatPage() {
       hour12: false,
     });
   }
-
 
   function exportCSV() {
     const headers = [
@@ -153,17 +141,13 @@ export default function RiwayatPage() {
       return `"${text.replace(/"/g, '""')}"`;
     };
 
-    const csv = [
-      headers,
-      ...rows,
-    ]
+    const csv = [headers, ...rows]
       .map((row) => row.map(escapeCSV).join(","))
       .join("\r\n");
 
-    const blob = new Blob(
-      ["\uFEFF" + csv],
-      { type: "text/csv;charset=utf-8;" }
-    );
+    const blob = new Blob(["\uFEFF" + csv], {
+      type: "text/csv;charset=utf-8;",
+    });
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -200,10 +184,7 @@ export default function RiwayatPage() {
       item.user_agent,
     ]);
 
-    const text = [
-      headers,
-      ...rows,
-    ]
+    const text = [headers, ...rows]
       .map((row) => row.join("\t"))
       .join("\n");
 
@@ -217,198 +198,209 @@ export default function RiwayatPage() {
     setSearch("");
     setPage(1);
 
-    // Ambil ulang seluruh data
-    setTimeout(() => {
-      const params = new URLSearchParams();
-
-      fetch(`/api/riwayat?${params.toString()}`, {
-        cache: "no-store",
+    // Ambil ulang seluruh data tanpa filter tanggal.
+    fetch("/api/riwayat?", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((result) => {
+        if (result.data) setData(result.data);
       })
-        .then((response) => response.json())
-        .then((result) => {
-          if (result.data) setData(result.data);
-        });
-    }, 0);
+      .catch(() => {
+        setError("Gagal memuat ulang data riwayat.");
+      });
   }
 
   return (
-    <main className="riwayat-page">
-      <div className="riwayat-header">
-        <div>
-          <p className="riwayat-eyebrow">
-            SISTEM INFORMASI INFRASTRUKTUR
-            KOTA YOGYAKARTA
-          </p>
+    <>
+      <Header />
 
-          <h1>Riwayat Akses Pengguna</h1>
+      <main className="riwayat-page">
+        <div className="riwayat-container">
+          {/* HERO - SELARAS DENGAN HALAMAN TAMBAH DATA */}
+          <section className="riwayat-hero">
+            <div className="riwayat-hero-copy">
+              <div className="riwayat-hero-kicker">
+                <span className="riwayat-hero-dot" />
+                SISTEM INFORMASI INFRASTRUKTUR KOTA YOGYAKARTA
+              </div>
 
-          <p className="riwayat-description">
-            Riwayat aktivitas dan akses pengguna
-            WEBGIS SITIJO.
-          </p>
-        </div>
+              <h1>Riwayat Akses Pengguna</h1>
 
-        <Link href="/peta" className="riwayat-back">
-          ← Buka Peta Infrastruktur
-        </Link>
-      </div>
+              <p>
+                Pantau aktivitas, autentikasi, dan rekam jejak akses
+                pengguna pada WEBGIS SITIJO secara terstruktur.
+              </p>
+            </div>
 
-      <section className="riwayat-card">
-        <div className="riwayat-filter">
-          <div className="riwayat-filter-field">
-            <label htmlFor="from">Dari Tanggal</label>
-            <input
-              id="from"
-              type="date"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-            />
-          </div>
+            <div className="riwayat-hero-mark" aria-hidden="true">
+              <span>↗</span>
+            </div>
+          </section>
 
-          <div className="riwayat-filter-field">
-            <label htmlFor="to">Sampai Tanggal</label>
-            <input
-              id="to"
-              type="date"
-              value={to}
-              onChange={(e) => setTo(e.target.value)}
-            />
-          </div>
+          <section className="riwayat-card">
+            <div className="riwayat-card-heading">
+              <div className="riwayat-card-icon" aria-hidden="true">
+                ◷
+              </div>
+              <div>
+                <h2>Log Aktivitas Pengguna</h2>
+                <p>
+                  Telusuri dan kelola informasi riwayat akses berdasarkan
+                  tanggal maupun kata kunci.
+                </p>
+              </div>
+            </div>
 
-          <button
-            className="riwayat-button primary"
-            onClick={loadData}
-          >
-            ⌕ Filter
-          </button>
+            <div className="riwayat-filter">
+              <div className="riwayat-filter-field">
+                <label htmlFor="from">Dari Tanggal</label>
+                <input
+                  id="from"
+                  type="date"
+                  value={from}
+                  onChange={(e) => setFrom(e.target.value)}
+                />
+              </div>
 
-          <button
-            className="riwayat-button secondary"
-            onClick={resetFilter}
-          >
-            ↻ Reset
-          </button>
-        </div>
+              <div className="riwayat-filter-field">
+                <label htmlFor="to">Sampai Tanggal</label>
+                <input
+                  id="to"
+                  type="date"
+                  value={to}
+                  onChange={(e) => setTo(e.target.value)}
+                />
+              </div>
 
-        <div className="riwayat-toolbar">
-          <div className="riwayat-export">
-            <button onClick={copyTable}>Copy</button>
-            <button onClick={exportCSV}>Excel / CSV</button>
-            <button onClick={() => window.print()}>
-              PDF / Print
-            </button>
-          </div>
+              <button
+                className="riwayat-button primary"
+                onClick={loadData}
+                disabled={loading}
+              >
+                ⌕ Filter
+              </button>
 
-          <div className="riwayat-search">
-            <label htmlFor="search">Search:</label>
-            <input
-              id="search"
-              type="search"
-              placeholder="Cari riwayat..."
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-            />
-          </div>
-        </div>
+              <button
+                className="riwayat-button secondary"
+                onClick={resetFilter}
+                disabled={loading}
+              >
+                ↻ Reset
+              </button>
+            </div>
 
-        {error && (
-          <div className="riwayat-error">
-            {error}
-          </div>
-        )}
+            <div className="riwayat-toolbar">
+              <div className="riwayat-export">
+                <button onClick={copyTable}>Copy</button>
+                <button onClick={exportCSV}>Excel / CSV</button>
+                <button onClick={() => window.print()}>PDF / Print</button>
+              </div>
 
-        <div className="riwayat-table-wrap">
-          <table className="riwayat-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Waktu Akses</th>
-                <th>Username</th>
-                <th>Unit</th>
-                <th>Menu</th>
-                <th>Aksi</th>
-                <th>Keterangan</th>
-                <th>IP Address</th>
-                <th>User Agent</th>
-              </tr>
-            </thead>
+              <div className="riwayat-search">
+                <label htmlFor="search">Search:</label>
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="Cari riwayat..."
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                  }}
+                />
+              </div>
+            </div>
 
-            <tbody>
-              {loading ? (
-                <tr>
-                  <td colSpan={9} className="riwayat-empty">
-                    Memuat riwayat akses...
-                  </td>
-                </tr>
-              ) : pageData.length === 0 ? (
-                <tr>
-                  <td colSpan={9} className="riwayat-empty">
-                    Tidak ada data riwayat.
-                  </td>
-                </tr>
-              ) : (
-                pageData.map((item, index) => (
-                  <tr key={item.id}>
-                    <td>
-                      {(currentPage - 1) * pageSize +
-                        index +
-                        1}
-                    </td>
-                    <td>{formatDate(item.waktu_akses)}</td>
-                    <td>{item.username || "-"}</td>
-                    <td>{item.unit || "-"}</td>
-                    <td>{item.menu || "-"}</td>
-                    <td>{item.aksi || "-"}</td>
-                    <td>{item.keterangan || "-"}</td>
-                    <td>{item.ip_address || "-"}</td>
-                    <td className="riwayat-user-agent">
-                      {item.user_agent || "-"}
-                    </td>
+            {error && <div className="riwayat-error">{error}</div>}
+
+            <div className="riwayat-table-wrap">
+              <table className="riwayat-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Waktu Akses</th>
+                    <th>Username</th>
+                    <th>Unit</th>
+                    <th>Menu</th>
+                    <th>Aksi</th>
+                    <th>Keterangan</th>
+                    <th>IP Address</th>
+                    <th>User Agent</th>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                </thead>
+
+                <tbody>
+                  {loading ? (
+                    <tr>
+                      <td colSpan={9} className="riwayat-empty">
+                        Memuat riwayat akses...
+                      </td>
+                    </tr>
+                  ) : pageData.length === 0 ? (
+                    <tr>
+                      <td colSpan={9} className="riwayat-empty">
+                        Tidak ada data riwayat.
+                      </td>
+                    </tr>
+                  ) : (
+                    pageData.map((item, index) => (
+                      <tr key={item.id}>
+                        <td>
+                          {(currentPage - 1) * pageSize + index + 1}
+                        </td>
+                        <td>{formatDate(item.waktu_akses)}</td>
+                        <td>{item.username || "-"}</td>
+                        <td>{item.unit || "-"}</td>
+                        <td>{item.menu || "-"}</td>
+                        <td>{item.aksi || "-"}</td>
+                        <td>{item.keterangan || "-"}</td>
+                        <td>{item.ip_address || "-"}</td>
+                        <td className="riwayat-user-agent">
+                          {item.user_agent || "-"}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="riwayat-pagination">
+              <span>
+                Menampilkan{" "}
+                {filteredData.length === 0
+                  ? 0
+                  : (currentPage - 1) * pageSize + 1}
+                {" "}sampai{" "}
+                {Math.min(
+                  currentPage * pageSize,
+                  filteredData.length
+                )}
+                {" "}dari {filteredData.length} data
+              </span>
+
+              <div className="riwayat-page-buttons">
+                <button
+                  disabled={currentPage <= 1}
+                  onClick={() => setPage(currentPage - 1)}
+                >
+                  Sebelumnya
+                </button>
+
+                <span>
+                  {currentPage} / {totalPages}
+                </span>
+
+                <button
+                  disabled={currentPage >= totalPages}
+                  onClick={() => setPage(currentPage + 1)}
+                >
+                  Berikutnya
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
-
-        <div className="riwayat-pagination">
-          <span>
-            Menampilkan{" "}
-            {filteredData.length === 0
-              ? 0
-              : (currentPage - 1) * pageSize + 1}
-            {" "}sampai{" "}
-            {Math.min(
-              currentPage * pageSize,
-              filteredData.length
-            )}
-            {" "}dari {filteredData.length} data
-          </span>
-
-          <div className="riwayat-page-buttons">
-            <button
-              disabled={currentPage <= 1}
-              onClick={() => setPage(currentPage - 1)}
-            >
-              Sebelumnya
-            </button>
-
-            <span>
-              {currentPage} / {totalPages}
-            </span>
-
-            <button
-              disabled={currentPage >= totalPages}
-              onClick={() => setPage(currentPage + 1)}
-            >
-              Berikutnya
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
+      </main>
+    </>
   );
 }
