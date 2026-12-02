@@ -1,10 +1,19 @@
 import Header from "@/components/layout/header";
+import { catatAkses } from "@/lib/log-akses-client";
 import "./panduan.css";
 
 const PDF_URL =
   "https://sitijo-assets.ruli-andaru.workers.dev/assets/panduan-webgis-sitijo.pdf";
 
 export default function PanduanPage() {
+  useEffect(() => {
+    void catatAkses({
+      menu: "Panduan",
+      aksi: "Buka Halaman",
+      keterangan: "Membuka halaman Panduan Penggunaan SITIJO",
+    });
+  }, []);
+  
   return (
     <>
       <Header />
