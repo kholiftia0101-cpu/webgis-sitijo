@@ -114,11 +114,17 @@ export async function POST(request: NextRequest) {
       message: "Log akses berhasil disimpan.",
     });
   } catch (error) {
-    console.error("API log akses error:", error);
+  console.error("ERROR LOG AKSES:", error);
 
-    return NextResponse.json(
-      { message: "Terjadi kesalahan server." },
-      { status: 500 }
-    );
-  }
+  return NextResponse.json(
+    {
+      message: "Gagal menyimpan log akses.",
+      error:
+        error instanceof Error
+          ? error.message
+          : String(error),
+    },
+    { status: 500 }
+  );
+}
 }
