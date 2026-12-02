@@ -1,19 +1,7 @@
 
-type LogAksesParams = {
+type CatatAksesParams = {
   menu: string;
-  aksi:
-    | "Lihat Halaman"
-    | "Lihat Detail"
-    | "Buka Halaman Edit"
-    | "Buka Halaman Tambah"
-    | "Tambah Data"
-    | "Edit Data"
-    | "Hapus Data"
-    | "Download"
-    | "Akses Ditolak"
-    | "Login Berhasil"
-    | "Login Gagal"
-    | "Submit Form";
+  aksi: string;
   keterangan?: string;
 };
 
@@ -21,7 +9,7 @@ export async function catatAkses({
   menu,
   aksi,
   keterangan = "",
-}: LogAksesParams) {
+}: CatatAksesParams): Promise<boolean> {
   try {
     const response = await fetch("/api/log-akses", {
       method: "POST",
@@ -35,20 +23,16 @@ export async function catatAkses({
       }),
     });
 
+    const result = await response.json();
+
     if (!response.ok) {
-      const result = await response.json().catch(() => null);
-
-      console.error(
-        "Gagal mencatat log akses:",
-        result?.message || response.status
-      );
-
+      console.error("Gagal mencatat akses:", result);
       return false;
     }
 
     return true;
   } catch (error) {
-    console.error("Log akses gagal dikirim:", error);
+    console.error("Request log akses gagal:", error);
     return false;
   }
 }
