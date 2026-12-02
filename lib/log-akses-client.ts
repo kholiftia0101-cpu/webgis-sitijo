@@ -1,4 +1,3 @@
-
 type CatatAksesParams = {
   menu: string;
   aksi: string;
