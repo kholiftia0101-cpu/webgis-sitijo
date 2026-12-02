@@ -1,4 +1,3 @@
-
 import Header from "@/components/layout/header";
 import "./panduan.css";
 
@@ -43,9 +42,6 @@ export default function PanduanPage() {
 
           <section className="guide-content">
             <div className="guide-content-heading">
-              <div>
-                <span className="guide-kicker">Preview Dokumen Executive Summary dan Buku Panduan</span>
-              </div>
 
               <a
                 href={PDF_URL}
