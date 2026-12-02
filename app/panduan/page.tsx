@@ -1,8 +1,4 @@
-"use client";
-
-import { useEffect } from "react";
 import Header from "@/components/layout/header";
-import { catatAkses } from "@/lib/log-akses-client";
 import "./panduan.css";
 
 const PDF_URL =
@@ -54,23 +50,7 @@ export default function PanduanPage() {
 
           <section className="guide-content">
             <div className="guide-content-heading">
-
-              <a
-                href={PDF_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="guide-download"
-                onClick={() => {
-                  void catatAkses({
-                    menu: "Panduan",
-                    aksi: "Download PDF",
-                    keterangan: "Mengunduh buku Panduan Penggunaan WEBGIS SITIJO",
-                  });
-                }}
-              >
-                Download Panduan PDF
-                <span>↓</span>
-              </a>
+              <PanduanAksesClient />
             </div>
 
             <div className="guide-pdf">
