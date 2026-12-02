@@ -16,7 +16,8 @@ const errorMessages: Record<string, string> = {
   database: "Terjadi kesalahan saat mengakses database.",
   server: "Terjadi kesalahan pada server.",
 };
-
+const asset = (name: string) =>
+  `${process.env.NEXT_PUBLIC_ASSET_BASE || "https://sitijo-assets.ruli-andaru.workers.dev"}/assets/${name}`;
 export default async function SigninPage({
   searchParams,
 }: SigninPageProps) {
@@ -41,23 +42,23 @@ export default async function SigninPage({
         <div className="login-container">
           <div className="login-box">
 
-            {/* Heading */}
-            <div className="login-heading">
-              <div className="login-brand">
-  <img
-    src="/images/logo-jogja.png"
-    alt="Logo Pemerintah Kota Yogyakarta"
-    className="login-logo-jogja"
-  />
+{/* Heading */}
+<div className="login-heading">
+  <div className="login-brand">
+    <img
+      src={asset("jogja.png")}
+      alt="Logo Pemerintah Kota Yogyakarta"
+      className="login-logo-jogja"
+    />
 
-  <img
-    src="/images/logo-dpupkp.png"
-    alt="Logo DPUPKP"
-    className="login-logo-dpupkp"
-  />
-</div>
+    <img
+      src={asset("logo.png")}
+      alt="Logo DPUPKP"
+      className="login-logo-dpupkp"
+    />
+  </div>
 
-              <h1>Selamat Datang</h1>
+  <h1>Selamat Datang</h1>
 
               <p>
                 Silakan masuk untuk mengakses
