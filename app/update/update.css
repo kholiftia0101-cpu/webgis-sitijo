@@ -168,3 +168,17 @@
     display: none;
   }
 }
+
+/* Popup ID pada peta Update Data */
+.ud-id-popup .leaflet-popup-content-wrapper {
+  border-radius: 6px;
+  padding: 0;
+}
+
+.ud-id-popup .leaflet-popup-content {
+  margin: 6px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
