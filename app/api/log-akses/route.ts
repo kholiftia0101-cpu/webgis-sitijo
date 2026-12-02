@@ -51,15 +51,8 @@ export async function POST(request: NextRequest) {
     // Ambil user dari session website
     const session = await getSession();
 
-    const username =
-      session?.username ||
-      session?.user?.username ||
-      "guest";
-
-    const unit =
-      session?.unit ||
-      session?.user?.unit ||
-      "guest";
+    const username = session?.username || "guest";
+    const unit = session?.unit || "guest";
 
     // Ambil IP dari header proxy
     const forwardedFor = request.headers.get("x-forwarded-for");
