@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Chart from "chart.js/auto";
+import { catatAkses } from "@/lib/log-akses-client";
 
 type KelasData = {
   icon: string;
@@ -187,6 +188,13 @@ const dataManual: Record<string, KelasData> = {
 };
 
 export default function JenisDataClient() {
+    useEffect(() => {
+    void catatAkses({
+      menu: "Jenis Data",
+      aksi: "Buka Halaman",
+      keterangan: "Membuka halaman Jenis Data SITIJO",
+    });
+  }, []);
   const [selectedKelas, setSelectedKelas] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<Chart | null>(null);
