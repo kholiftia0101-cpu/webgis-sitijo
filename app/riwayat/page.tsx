@@ -102,19 +102,26 @@ export default function RiwayatPage() {
     (currentPage - 1) * pageSize,
     currentPage * pageSize
   );
-
+  
   function formatDate(value: string | null) {
     if (!value) return "-";
-
+  
     const date = new Date(value);
-
+  
     if (Number.isNaN(date.getTime())) return value;
-
+  
     return date.toLocaleString("id-ID", {
-      dateStyle: "short",
-      timeStyle: "medium",
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "2-digit",
+      year: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
     });
   }
+
 
   function exportCSV() {
     const headers = [
