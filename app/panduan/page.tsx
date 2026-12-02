@@ -44,12 +44,7 @@ export default function PanduanPage() {
           <section className="guide-content">
             <div className="guide-content-heading">
               <div>
-                <span className="guide-kicker">DOKUMENTASI SISTEM</span>
-                <h2>Buku Panduan WEBGIS SITIJO</h2>
-                <p>
-                  Preview dokumen panduan penggunaan Sistem Informasi
-                  Infrastruktur Kota Yogyakarta.
-                </p>
+                <span className="guide-kicker">Preview Dokumen Executive Summary dan Buku Panduan</span>
               </div>
 
               <a
