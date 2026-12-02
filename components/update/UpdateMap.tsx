@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from "react";
@@ -5,9 +6,15 @@ import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 
-type Row = Record<string, unknown> & { __geometry?: unknown };
+type Row = Record<string, unknown> & {
+  __geometry?: unknown;
+};
 
-function FitBounds({ data }: { data: FeatureCollection | null }) {
+function FitBounds({
+  data,
+}: {
+  data: FeatureCollection | null;
+}) {
   const map = useMap();
 
   useEffect(() => {
@@ -27,7 +34,7 @@ function FitBounds({ data }: { data: FeatureCollection | null }) {
   return null;
 }
 
-// Popup kecil yang hanya menampilkan ID fitur
+// Popup bawaan Leaflet, hanya menampilkan ID objek
 function bindIdPopup(
   feature: Feature,
   layer: L.Layer,
@@ -35,20 +42,15 @@ function bindIdPopup(
 ) {
   const id = feature.properties?.[primaryKey];
 
-  if (id === null || id === undefined || String(id).trim() === "") {
+  if (
+    id === null ||
+    id === undefined ||
+    String(id).trim() === ""
+  ) {
     return;
   }
 
-  // Gunakan textContent agar ID ditampilkan sebagai teks,
-  // bukan diproses sebagai HTML.
-  const content = document.createElement("span");
-  content.textContent = String(id);
-
-  layer.bindPopup(content, {
-    closeButton: false,
-    autoPan: false,
-    className: "ud-id-popup",
-  });
+  layer.bindPopup(String(id));
 }
 
 export default function UpdateMap({
@@ -61,7 +63,10 @@ export default function UpdateMap({
   primaryKey: string;
 }) {
   const features: Feature[] = rows.flatMap((row) => {
-    if (!row.__geometry || typeof row.__geometry !== "object") {
+    if (
+      !row.__geometry ||
+      typeof row.__geometry !== "object"
+    ) {
       return [];
     }
 
@@ -71,11 +76,16 @@ export default function UpdateMap({
         .map(([key, value]) => [
           key,
           value === null ||
-          ["string", "number", "boolean"].includes(typeof value)
+          ["string", "number", "boolean"].includes(
+            typeof value
+          )
             ? value
             : JSON.stringify(value),
         ])
-    ) as Record<string, string | number | boolean | null>;
+    ) as Record<
+      string,
+      string | number | boolean | null
+    >;
 
     return [
       {
@@ -91,19 +101,22 @@ export default function UpdateMap({
     features,
   };
 
+  // Cari fitur yang dipilih dari tabel
   const selected = selectedId
     ? features.find(
         (feature) =>
-          String(feature.properties?.[primaryKey]) === selectedId
+          String(feature.properties?.[primaryKey]) ===
+          selectedId
       )
     : undefined;
 
-  const selectedData: FeatureCollection | null = selected
-    ? {
-        type: "FeatureCollection",
-        features: [selected],
-      }
-    : null;
+  const selectedData: FeatureCollection | null =
+    selected
+      ? {
+          type: "FeatureCollection",
+          features: [selected],
+        }
+      : null;
 
   return (
     <div className="ud-map-wrap">
@@ -173,8 +186,8 @@ export default function UpdateMap({
       </MapContainer>
 
       <div className="ud-map-note">
-        Klik objek pada peta untuk melihat ID. Pilih baris tabel untuk
-        menyorot fitur.
+        Klik objek pada peta untuk melihat ID. Pilih baris
+        tabel untuk menyorot fitur.
       </div>
     </div>
   );
