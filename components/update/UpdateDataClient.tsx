@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { catatAkses } from "@/lib/log-akses-client";
+
 import {
   useCallback,
   useEffect,
@@ -340,6 +342,15 @@ export default function UpdateDataClient({
           result.error || "Gagal menyimpan perubahan."
         );
       }
+
+      // Catat aktivitas update setelah perubahan berhasil disimpan
+      const updatedFields = Object.keys(editValues);
+      
+      await catatAkses({
+        menu: "Update Data",
+        aksi: "Update",
+        keterangan: `Memperbarui data ${labels[table] || table} (${table}), ID: ${valueText(editing[currentDataset.primaryKey])}. Kolom yang diperbarui: ${updatedFields.join(", ")}`,
+      });
 
       setEditing(null);
 
