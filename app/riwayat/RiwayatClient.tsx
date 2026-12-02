@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import "./riwayat.css";
 
 type LogItem = {
   id: number;
