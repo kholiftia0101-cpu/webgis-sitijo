@@ -1,0 +1,293 @@
+
+.riwayat-page {
+  min-height: 100vh;
+  padding: 36px;
+  background: #f3f6fb;
+  color: #173653;
+}
+
+.riwayat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.riwayat-eyebrow {
+  margin: 0 0 12px;
+  color: #c9a400;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.riwayat-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 750;
+}
+
+.riwayat-description {
+  margin: 12px 0 0;
+  color: #718096;
+}
+
+.riwayat-back {
+  padding: 12px 18px;
+  border: 1px solid #173653;
+  border-radius: 8px;
+  color: #173653;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.riwayat-card {
+  padding: 24px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(20, 50, 80, 0.06);
+}
+
+.riwayat-filter {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.riwayat-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.riwayat-filter-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.riwayat-filter-field input,
+.riwayat-search input {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d8e0e8;
+  border-radius: 7px;
+  background: white;
+  color: #173653;
+}
+
+.riwayat-button {
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.riwayat-button.primary {
+  background: #1769e0;
+  color: white;
+}
+
+.riwayat-button.secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.riwayat-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.riwayat-export {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.riwayat-export button {
+  padding: 11px 16px;
+  border: 1px solid #fff;
+  background: #6c757d;
+  color: white;
+  cursor: pointer;
+}
+
+.riwayat-export button:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.riwayat-export button:last-child {
+  border-radius: 0 7px 7px 0;
+}
+
+.riwayat-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.riwayat-search input {
+  width: 220px;
+}
+
+.riwayat-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+}
+
+.riwayat-table {
+  width: 100%;
+  min-width: 1300px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.riwayat-table th {
+  padding: 14px 12px;
+  background: #d5e6fa;
+  color: #142d48;
+  text-align: left;
+  font-weight: 750;
+  border: 1px solid #c1d5eb;
+}
+
+.riwayat-table td {
+  padding: 13px 12px;
+  border: 1px solid #e1e7ee;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.riwayat-table tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+.riwayat-table tbody tr:hover {
+  background: #edf4fc;
+}
+
+.riwayat-user-agent {
+  min-width: 280px;
+  max-width: 360px;
+  overflow-wrap: anywhere;
+}
+
+.riwayat-empty {
+  padding: 30px !important;
+  text-align: center;
+  color: #718096;
+}
+
+.riwayat-error {
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: 7px;
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.riwayat-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #667085;
+}
+
+.riwayat-page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.riwayat-page-buttons button {
+  padding: 9px 13px;
+  border: 1px solid #d5dde7;
+  border-radius: 6px;
+  background: white;
+  color: #173653;
+  cursor: pointer;
+}
+
+.riwayat-page-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .riwayat-page {
+    padding: 18px;
+  }
+
+  .riwayat-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .riwayat-header h1 {
+    font-size: 26px;
+  }
+
+  .riwayat-card {
+    padding: 16px;
+  }
+
+  .riwayat-filter-field {
+    width: 100%;
+  }
+
+  .riwayat-search {
+    width: 100%;
+  }
+
+  .riwayat-search input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .riwayat-page {
+    padding: 0;
+    background: white;
+  }
+
+  .riwayat-filter,
+  .riwayat-toolbar,
+  .riwayat-pagination,
+  .riwayat-back {
+    display: none !important;
+  }
+
+  .riwayat-card {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .riwayat-table {
+    min-width: 0;
+    font-size: 9px;
+  }
+
+  .riwayat-table th,
+  .riwayat-table td {
+    padding: 5px;
+  }
+}
