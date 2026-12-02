@@ -3,7 +3,7 @@ import Header from "@/components/layout/header";
 import "./panduan.css";
 
 const PDF_URL =
-  "https://pub-713a8976c18a46cbb1c4eccac3de6a2a.r2.dev/assets/panduan-webgis-sitijo.pdf";
+  "https://sitijo-assets.ruli-andaru.workers.dev/assets/panduan-webgis-sitijo.pdf";
 
 export default function PanduanPage() {
   return (
