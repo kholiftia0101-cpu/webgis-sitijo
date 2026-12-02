@@ -57,6 +57,13 @@ export default function PanduanPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="guide-download"
+                onClick={() => {
+                  void catatAkses({
+                    menu: "Panduan",
+                    aksi: "Download PDF",
+                    keterangan: "Mengunduh buku Panduan Penggunaan WEBGIS SITIJO",
+                  });
+                }}
               >
                 Download Panduan PDF
                 <span>↓</span>
