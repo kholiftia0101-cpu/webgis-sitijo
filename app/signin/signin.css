@@ -1,8 +1,3 @@
-
-/* =================================
-   SITIJO SIGN IN PAGE
-================================= */
-
 .page-signin {
   min-height: calc(100vh - 110px);
   display: flex;
@@ -64,21 +59,32 @@
   margin-bottom: 32px;
 }
 
-.login-icon {
-  width: 54px;
-  height: 54px;
+/* =================================
+   LOGO PEMKOT & DPUPKP
+================================= */
 
+.login-brand {
   display: flex;
   align-items: center;
   justify-content: center;
-
+  gap: 16px;
+  height: 76px;
   margin: 0 auto 16px;
+}
 
-  border-radius: 16px;
-  background: #fff5d1;
-  color: #b58a00;
+.login-brand img {
+  display: block;
+  height: 68px;
+  width: 58px;
+  object-fit: contain;
+}
 
-  font-size: 27px;
+.login-logo-jogja {
+  width: 58px;
+}
+
+.login-logo-dpupkp {
+  width: 58px;
 }
 
 .login-heading h1 {
