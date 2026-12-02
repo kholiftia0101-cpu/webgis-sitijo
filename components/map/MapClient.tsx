@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { catatAkses } from "@/lib/log-akses-client";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -247,6 +248,14 @@ function getPopupFieldLabel(fieldName: string): string {
 
 export default function MapClient() {
   const router = useRouter();
+    // Catat ketika pengguna membuka halaman peta
+  useEffect(() => {
+    void catatAkses({
+      menu: "Peta",
+      aksi: "Buka Halaman",
+      keterangan: "Membuka halaman peta utama SITIJO",
+    });
+  }, []);
   const [sidebarOpen,setSidebarOpen]=useState(true);
   const [legendVisible,setLegendVisible]=useState(true);
   const [expanded,setExpanded]=useState<string[]>([]);
