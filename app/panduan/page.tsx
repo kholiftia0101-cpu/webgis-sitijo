@@ -32,7 +32,7 @@ export default function PanduanPage() {
               <div className="guide-ring guide-ring-two" />
 
               <div className="guide-mark-core">
-                <span>SI</span>
+                <span>PP</span>
               </div>
 
               <i className="guide-mark-dot guide-mark-dot-one" />
