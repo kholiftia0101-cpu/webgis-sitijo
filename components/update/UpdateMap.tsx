@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect } from "react";
@@ -13,14 +12,43 @@ function FitBounds({ data }: { data: FeatureCollection | null }) {
 
   useEffect(() => {
     if (!data?.features?.length) return;
+
     const layer = L.geoJSON(data);
     const bounds = layer.getBounds();
+
     if (bounds.isValid()) {
-      map.fitBounds(bounds, { padding: [24, 24], maxZoom: 18 });
+      map.fitBounds(bounds, {
+        padding: [24, 24],
+        maxZoom: 18,
+      });
     }
   }, [data, map]);
 
   return null;
+}
+
+// Popup kecil yang hanya menampilkan ID fitur
+function bindIdPopup(
+  feature: Feature,
+  layer: L.Layer,
+  primaryKey: string
+) {
+  const id = feature.properties?.[primaryKey];
+
+  if (id === null || id === undefined || String(id).trim() === "") {
+    return;
+  }
+
+  // Gunakan textContent agar ID ditampilkan sebagai teks,
+  // bukan diproses sebagai HTML.
+  const content = document.createElement("span");
+  content.textContent = String(id);
+
+  layer.bindPopup(content, {
+    closeButton: false,
+    autoPan: false,
+    className: "ud-id-popup",
+  });
 }
 
 export default function UpdateMap({
@@ -33,7 +61,9 @@ export default function UpdateMap({
   primaryKey: string;
 }) {
   const features: Feature[] = rows.flatMap((row) => {
-    if (!row.__geometry || typeof row.__geometry !== "object") return [];
+    if (!row.__geometry || typeof row.__geometry !== "object") {
+      return [];
+    }
 
     const properties = Object.fromEntries(
       Object.entries(row)
@@ -69,7 +99,10 @@ export default function UpdateMap({
     : undefined;
 
   const selectedData: FeatureCollection | null = selected
-    ? { type: "FeatureCollection", features: [selected] }
+    ? {
+        type: "FeatureCollection",
+        features: [selected],
+      }
     : null;
 
   return (
@@ -85,6 +118,7 @@ export default function UpdateMap({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
+        {/* Geometri utama */}
         <GeoJSON
           data={data}
           style={{
@@ -103,8 +137,12 @@ export default function UpdateMap({
               weight: 1.5,
             })
           }
+          onEachFeature={(feature, layer) =>
+            bindIdPopup(feature, layer, primaryKey)
+          }
         />
 
+        {/* Highlight fitur yang dipilih dari tabel */}
         {selectedData && (
           <GeoJSON
             key={selectedId}
@@ -125,6 +163,9 @@ export default function UpdateMap({
                 weight: 3,
               })
             }
+            onEachFeature={(feature, layer) =>
+              bindIdPopup(feature, layer, primaryKey)
+            }
           />
         )}
 
@@ -132,7 +173,7 @@ export default function UpdateMap({
       </MapContainer>
 
       <div className="ud-map-note">
-        Menampilkan geometri pada halaman data aktif. Pilih baris untuk
+        Klik objek pada peta untuk melihat ID. Pilih baris tabel untuk
         menyorot fitur.
       </div>
     </div>
