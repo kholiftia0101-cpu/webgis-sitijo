@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Header from "@/components/layout/header";
 import "./riwayat.css";
 
 type LogItem = {
