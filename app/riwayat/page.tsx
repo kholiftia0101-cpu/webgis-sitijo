@@ -241,9 +241,9 @@ export default function RiwayatPage() {
           </p>
         </div>
 
-        <a href="/peta" className="riwayat-back">
+        <Link href="/peta" className="riwayat-back">
           ← Buka Peta Infrastruktur
-        </a>
+        </Link>
       </div>
 
       <section className="riwayat-card">
