@@ -1,7 +1,8 @@
-
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { catatAkses } from "@/lib/log-akses-client";
+
 import {
   ArrowLeft,
   Download,
@@ -146,7 +147,7 @@ export default function TambahDataClient() {
       });
     }
   }
-
+  
   async function handleUpload() {
     if (!kelas || !subkelas) {
       setMessage({
@@ -187,6 +188,13 @@ export default function TambahDataClient() {
       if (!response.ok || data.status !== "success") {
         throw new Error(data.message || "Upload gagal.");
       }
+
+      // Catat aktivitas tambah data setelah upload berhasil
+      await catatAkses({
+        menu: "Tambah Data",
+        aksi: "Tambah",
+        keterangan: `Menambahkan data ${labels[subkelas] || labelFallback(subkelas)} (${subkelas}) melalui file ${file.name}. Jumlah fitur: ${data.jumlah_data ?? "tidak diketahui"}`,
+      });
 
       setResult(data);
       setMessage({
