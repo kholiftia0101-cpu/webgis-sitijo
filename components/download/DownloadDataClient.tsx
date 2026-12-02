@@ -2,7 +2,9 @@
 
 import JSZip from "jszip";
 import { useEffect, useMemo, useState } from "react";
+import { catatAkses } from "@/lib/log-akses-client";
 import shpwrite from "@mapbox/shp-write";
+
 import {
   ArrowLeft,
   Database,
@@ -604,6 +606,12 @@ export default function DownloadDataClient({}: {
         saveBlob(blob, `${filename}.zip`);
       }
 
+      await catatAkses({
+        menu: "Download Data",
+        aksi: "Download",
+        keterangan: `Mengunduh ${data.label} (${table}) dalam format ${format.toUpperCase()} sebanyak ${formatNumber(data.features.length)} fitur`,
+      });
+      
       setMessage({
         type: "success",
         text: `${formatNumber(data.features.length)} fitur ${data.label} berhasil disiapkan untuk diunduh.`,
