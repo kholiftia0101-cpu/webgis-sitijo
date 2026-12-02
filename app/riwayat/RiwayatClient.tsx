@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { catatAkses } from "@/lib/log-akses-client";
 
 type LogItem = {
   id: number;
@@ -23,6 +24,14 @@ export default function RiwayatClient() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const pageSize = 25;
+
+  useEffect(() => {
+    void catatAkses({
+      menu: "Riwayat",
+      aksi: "Buka Halaman",
+      keterangan: "Membuka halaman Riwayat Akses Pengguna SITIJO",
+    });
+  }, []);
 
   const loadData = useCallback(async (useDateFilter = true) => {
     setLoading(true);
