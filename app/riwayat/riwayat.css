@@ -1,53 +1,171 @@
+/* =========================================
+   RIWAYAT AKSES - SITIJO
+   Selaras dengan halaman Tambah Data
+========================================= */
+
 .riwayat-page {
-  min-height: 100vh;
-  padding: 36px;
-  background: #f3f6fb;
-  color: #173653;
+  min-height: calc(100vh - 68px);
+  padding: 0;
+  background: #f5f7fa;
+  color: #243447;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
-.riwayat-header {
+.riwayat-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 34px 28px 64px;
+}
+
+/* HERO */
+.riwayat-hero {
+  position: relative;
   display: flex;
+  min-height: 190px;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-bottom: 28px;
+  overflow: hidden;
+  margin-bottom: 36px;
+  padding: 34px 46px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(
+    115deg,
+    #0b2443 0%,
+    #103d66 55%,
+    #116478 100%
+  );
+  box-shadow: 0 12px 30px rgba(15, 48, 80, 0.13);
 }
 
-.riwayat-eyebrow {
-  margin: 0 0 12px;
-  color: #c9a400;
-  font-size: 12px;
+.riwayat-hero::before {
+  content: "";
+  position: absolute;
+  top: -330px;
+  right: 10%;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.025),
+    0 0 0 75px rgba(255, 255, 255, 0.025);
+}
+
+.riwayat-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.riwayat-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #8fe3df;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
-.riwayat-header h1 {
+.riwayat-hero-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: #39c8b7;
+  box-shadow: 0 0 12px #39c8b7;
+}
+
+.riwayat-hero h1 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.riwayat-hero p {
+  max-width: 760px;
   margin: 0;
-  font-size: 32px;
-  font-weight: 750;
+  color: #d4e2ef;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-.riwayat-description {
-  margin: 12px 0 0;
-  color: #718096;
+.riwayat-hero-mark {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: none;
+  width: 112px;
+  height: 112px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 28px;
+  color: #fff;
+  background: linear-gradient(145deg, #20b7b2, #087b91);
+  transform: rotate(-8deg);
+  box-shadow:
+    0 0 0 15px rgba(255, 255, 255, 0.06),
+    0 0 0 30px rgba(255, 255, 255, 0.035);
 }
 
-.riwayat-back {
-  padding: 12px 18px;
-  border: 1px solid #173653;
-  border-radius: 8px;
-  color: #173653;
-  text-decoration: none;
-  white-space: nowrap;
+.riwayat-hero-mark span {
+  font-size: 38px;
+  font-weight: 800;
+  transform: rotate(8deg);
 }
 
+/* CARD */
 .riwayat-card {
-  padding: 24px;
-  background: white;
-  border-radius: 14px;
-  box-shadow: 0 8px 30px rgba(20, 50, 80, 0.06);
+  position: relative;
+  margin-bottom: 22px;
+  padding: 26px;
+  border: 1px solid #e1e7ef;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(24, 54, 91, 0.045);
 }
 
+.riwayat-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.riwayat-card-icon {
+  display: flex;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: #16734b;
+  background: #e9f6ef;
+  font-size: 25px;
+}
+
+.riwayat-card-heading h2 {
+  margin: 0 0 5px;
+  color: #173553;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.riwayat-card-heading p {
+  margin: 0;
+  color: #78869a;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* FILTER */
 .riwayat-filter {
   display: flex;
   align-items: flex-end;
@@ -58,65 +176,104 @@
 
 .riwayat-filter-field {
   display: flex;
+  min-width: 200px;
   flex-direction: column;
   gap: 8px;
-  min-width: 200px;
 }
 
 .riwayat-filter-field label {
-  font-size: 14px;
-  font-weight: 600;
+  color: #34465d;
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .riwayat-filter-field input,
 .riwayat-search input {
   height: 42px;
   padding: 0 12px;
-  border: 1px solid #d8e0e8;
-  border-radius: 7px;
-  background: white;
-  color: #173653;
+  border: 1px solid #d8e0e9;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #263b53;
+  font: inherit;
+  font-size: 13px;
+}
+
+.riwayat-filter-field input:focus,
+.riwayat-search input:focus {
+  border-color: #4778a8;
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.08);
 }
 
 .riwayat-button {
+  display: inline-flex;
   height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   padding: 0 18px;
-  border: none;
-  border-radius: 7px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
   cursor: pointer;
-  font-weight: 600;
+  transition: background 0.18s ease;
+}
+
+.riwayat-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .riwayat-button.primary {
-  background: #1769e0;
-  color: white;
+  color: #fff;
+  background: #003366;
+}
+
+.riwayat-button.primary:hover:not(:disabled) {
+  background: #06477f;
 }
 
 .riwayat-button.secondary {
-  background: #6c757d;
-  color: white;
+  color: #52647b;
+  border: 1px solid #cbd9e7;
+  background: #fff;
 }
 
+.riwayat-button.secondary:hover:not(:disabled) {
+  background: #edf3f8;
+}
+
+/* TOOLBAR */
 .riwayat-toolbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 18px;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 18px;
   margin-bottom: 18px;
 }
 
 .riwayat-export {
   display: flex;
   flex-wrap: wrap;
+  gap: 0;
 }
 
 .riwayat-export button {
   padding: 11px 16px;
   border: 1px solid #fff;
-  background: #6c757d;
-  color: white;
+  color: #fff;
+  background: #526b84;
+  font-size: 12px;
+  font-weight: 650;
   cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.riwayat-export button:hover {
+  background: #294b6b;
 }
 
 .riwayat-export button:first-child {
@@ -133,10 +290,17 @@
   gap: 10px;
 }
 
+.riwayat-search label {
+  color: #34465d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .riwayat-search input {
   width: 220px;
 }
 
+/* TABLE */
 .riwayat-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -148,23 +312,25 @@
   width: 100%;
   min-width: 1300px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .riwayat-table th {
   padding: 14px 12px;
-  background: #d5e6fa;
+  border: 1px solid #c1d5eb;
   color: #142d48;
+  background: #d5e6fa;
   text-align: left;
   font-weight: 750;
-  border: 1px solid #c1d5eb;
+  white-space: nowrap;
 }
 
 .riwayat-table td {
   padding: 13px 12px;
   border: 1px solid #e1e7ee;
   vertical-align: top;
-  line-height: 1.5;
+  line-height: 1.6;
+  color: #34465d;
 }
 
 .riwayat-table tbody tr:nth-child(even) {
@@ -183,27 +349,30 @@
 
 .riwayat-empty {
   padding: 30px !important;
+  color: #718096 !important;
   text-align: center;
-  color: #718096;
 }
 
 .riwayat-error {
   padding: 14px;
   margin-bottom: 16px;
-  border-radius: 7px;
-  background: #fff0f0;
+  border: 1px solid #f2d5d5;
+  border-radius: 8px;
   color: #b42318;
+  background: #fff0f0;
+  font-size: 13px;
 }
 
+/* PAGINATION */
 .riwayat-pagination {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 16px;
   margin-top: 20px;
-  font-size: 14px;
   color: #667085;
+  font-size: 13px;
 }
 
 .riwayat-page-buttons {
@@ -215,10 +384,16 @@
 .riwayat-page-buttons button {
   padding: 9px 13px;
   border: 1px solid #d5dde7;
-  border-radius: 6px;
-  background: white;
+  border-radius: 7px;
   color: #173653;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.riwayat-page-buttons button:hover:not(:disabled) {
+  background: #edf3f8;
 }
 
 .riwayat-page-buttons button:disabled {
@@ -226,26 +401,46 @@
   cursor: not-allowed;
 }
 
-@media (max-width: 768px) {
-  .riwayat-page {
-    padding: 18px;
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .riwayat-container {
+    padding: 22px 14px 40px;
   }
 
-  .riwayat-header {
-    align-items: flex-start;
-    flex-direction: column;
+  .riwayat-hero {
+    min-height: 210px;
+    padding: 30px 24px;
+    border-radius: 14px;
   }
 
-  .riwayat-header h1 {
-    font-size: 26px;
+  .riwayat-hero h1 {
+    font-size: 27px;
+  }
+
+  .riwayat-hero p {
+    font-size: 12px;
+  }
+
+  .riwayat-hero-kicker {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .riwayat-hero-mark {
+    display: none;
   }
 
   .riwayat-card {
-    padding: 16px;
+    padding: 18px 15px;
   }
 
   .riwayat-filter-field {
     width: 100%;
+    min-width: 0;
+  }
+
+  .riwayat-filter > .riwayat-button {
+    flex: 1;
   }
 
   .riwayat-search {
@@ -255,34 +450,91 @@
   .riwayat-search input {
     flex: 1;
     min-width: 0;
+    width: auto;
+  }
+
+  .riwayat-export {
+    width: 100%;
+  }
+
+  .riwayat-export button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .riwayat-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .riwayat-page-buttons {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
+/* PRINT */
 @media print {
   body {
-    background: white !important;
+    background: #fff !important;
   }
 
   .riwayat-page {
     padding: 0;
-    background: white;
+    background: #fff;
+  }
+
+  .riwayat-container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .riwayat-hero {
+    min-height: auto;
+    margin-bottom: 18px;
+    padding: 18px;
+    color: #173653;
+    background: #fff;
+    border: 1px solid #d9e2ec;
+    box-shadow: none;
+  }
+
+  .riwayat-hero::before,
+  .riwayat-hero-mark {
+    display: none;
+  }
+
+  .riwayat-hero-kicker,
+  .riwayat-hero p,
+  .riwayat-hero h1 {
+    color: #173653;
   }
 
   .riwayat-filter,
   .riwayat-toolbar,
-  .riwayat-pagination,
-  .riwayat-back {
+  .riwayat-pagination {
     display: none !important;
   }
 
   .riwayat-card {
     padding: 0;
+    border: 0;
     box-shadow: none;
+  }
+
+  .riwayat-card-heading {
+    margin-bottom: 12px;
+  }
+
+  .riwayat-table-wrap {
+    overflow: visible;
+    border: 0;
   }
 
   .riwayat-table {
     min-width: 0;
-    font-size: 9px;
+    font-size: 8px;
   }
 
   .riwayat-table th,
