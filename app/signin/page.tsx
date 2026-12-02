@@ -43,9 +43,19 @@ export default async function SigninPage({
 
             {/* Heading */}
             <div className="login-heading">
-              <div className="login-icon">
-                <span>✦</span>
-              </div>
+              <div className="login-brand">
+  <img
+    src="/images/logo-jogja.png"
+    alt="Logo Pemerintah Kota Yogyakarta"
+    className="login-logo-jogja"
+  />
+
+  <img
+    src="/images/logo-dpupkp.png"
+    alt="Logo DPUPKP"
+    className="login-logo-dpupkp"
+  />
+</div>
 
               <h1>Selamat Datang</h1>
 
