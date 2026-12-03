@@ -42,7 +42,7 @@ return (
 
   <section className="hero"
       style={{
-        backgroundImage: `linear-gradient(90deg,rgba(0,26,58,.82),rgba(0,37,74,.35)),url(${asset("keraton.png")})`,
+        backgroundImage: `linear-gradient(90deg,rgba(0,26,58,.50),rgba(0,37,74,.25)),url(${asset("keraton.png")})`,
       }}
     >
     
