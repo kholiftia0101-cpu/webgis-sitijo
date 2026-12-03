@@ -42,7 +42,7 @@ return (
 
   <section className="hero"
       style={{
-        backgroundImage: `linear-gradient(90deg,rgba(0,26,58,.50),rgba(0,37,74,.25)),url(${asset("tugu_jogja_v2.png")})`,
+        backgroundImage: `linear-gradient(90deg,rgba(0,26,58,.85),rgba(0,37,74,.35)),url(${asset("tugu_jogja_v2.png")})`,
       }}
     >
     
