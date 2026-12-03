@@ -26,22 +26,67 @@ const LAYERS: Record<string, { table: string; geom?: string; range?: [string, nu
 };
 
 const styles: Record<string, object> = {
-  cermin_jalan:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#374151",fillOpacity:1,opacity:1}, kamera_pengawas:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#6B7280",fillOpacity:1,opacity:1}, lampu_jalan:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#B8B094",fillOpacity:1,opacity:1}, lampu_lalin:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#D1D5DB",fillOpacity:1,opacity:1}, rambu_lalin:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#9CA3AF",fillOpacity:1,opacity:1},
-  batas_administrasi_kota:{color:"#B6FF00",weight:2.8,opacity:1,fillOpacity:0},batas_administrasi_kemantren:{color:"#DFFF00",weight:2,opacity:1,fillOpacity:0},batas_administrasi_kelurahan:{color:"#FFD000",weight:1.5,opacity:1,fillOpacity:0},batas_administrasi_kampung:{color:"#FFAA00",weight:1.1,opacity:0.95,fillOpacity:0,dashArray:"5,4"},batas_administrasi_rw:{color:"#FF7A00",weight:0.9,opacity:0.9,fillOpacity:0,dashArray:"2,4"},
-  bangunan:{color:"#FFFFFF",weight:0.7,fillColor:"yellow",fillOpacity:0.25,opacity:1},kawasan_kumuh:{color:"#FFFFFF",weight:0.7,fillColor:"#A8433E",fillOpacity:0.7,opacity:1}, pembangunan_gedung:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#E08A78",fillOpacity:1,opacity:1},
-  jalur_halte:{color:"#FF69B4",weight:2,opacity:1}, titik_halte:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#F000C8",fillOpacity:1,opacity:1},
-  hidran:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#00FFAB",fillOpacity:1,opacity:1}, rantai_pasok:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#c8ff00",fillOpacity:1,opacity:1}, reklame:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#B8F1B0",fillOpacity:1,opacity:1}, titik_bm:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#3E3FCBF",fillOpacity:1,opacity:1},
-  inlet:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#1565C0",fillOpacity:1,opacity:1}, manhole_drainase:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#197F9D",fillOpacity:1,opacity:1}, sumur_resapan:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#2699B5",fillOpacity:1,opacity:1}, zona_drainase:{color:"#0D477A",weight:0.7,opacity:1}, saluran_air_hujan:{color:"#00A6B2",weight:2,opacity:1},
-  kabel_fiber_optik:{color:"#8E24AA",weight:2,opacity:1}, manhole_fiber_optik:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#AB47BC",fillOpacity:1,opacity:1}, tiang_fiber_optik:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#6A1B9A",fillOpacity:1,opacity:1},
-  manhole_sal:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#7B3545",fillOpacity:1,opacity:1}, pipa_induk:{color:"#A34252",weight:2,opacity:1}, pipa_glontor:{color:"#C16A70",weight:2,opacity:1}, pipa_lateral:{color:"#8F4A58",weight:2,opacity:1},
-  jalan_inspeksi:{color:"#e67e22",weight:2,opacity:.9}, jalan_kota:{color:"#f39c12",weight:3}, jalan_lingkungan:{color:"#f1c40f",weight:2},
-  trotoar:{color:"#9b59b6",weight:2}, jalur_pemandu:{color:"#fbff00",weight:2}, jembatan:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#e74c3c",fillOpacity:1,opacity:1},
-  tegangan_menengah:{color:"#A16207",weight:2,opacity:1}, tegangan_rendah:{color:"#EAB308",weight:2,opacity:1}, rumah_kabel:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#7C8B42",fillOpacity:1,opacity:1}, tiang_listrik:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#D97706",fillOpacity:1,opacity:1}, trafo_listrik:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#B59B35",fillOpacity:1,opacity:1},
-  jaringan_pdam:{color:"#00cfd1",weight:2}, 
-  sungai:{color:"#35c2ff",weight:2}, talud_code:{color:"#e67e22",weight:2.3}, titik_talud_sungai:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#1565C0",fillOpacity:1,opacity:1},
-  high_mes_tower:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#FF0059",fillOpacity:1,opacity:1},
-  papan_tanah_negara:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#00BFFF",fillOpacity:1,opacity:1},
-  rumija:{radius:5,color:"#FFFFFF",weight:0.7,fillColor:"#7300FF",fillOpacity:1,opacity:1}
+  cermin_jalan:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#FF3D00",fillOpacity:1,opacity:1},
+  kamera_pengawas:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#00E5FF",fillOpacity:1,opacity:1},
+  lampu_jalan:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#FFEA00",fillOpacity:1,opacity:1},
+  lampu_lalin:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#F500A8",fillOpacity:1,opacity:1},
+  rambu_lalin:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#00E676",fillOpacity:1,opacity:1},
+
+  batas_administrasi_kota:{color:"#00FFFF",weight:3,opacity:1,fillOpacity:0},
+  batas_administrasi_kemantren:{color:"#FFEA00",weight:2.5,opacity:1,fillOpacity:0},
+  batas_administrasi_kelurahan:{color:"#FF4DFF",weight:2,opacity:1,fillOpacity:0},
+  batas_administrasi_kampung:{color:"#FF8C00",weight:1.5,opacity:1,fillOpacity:0,dashArray:"5,4"},
+  batas_administrasi_rw:{color:"#FFFFFF",weight:1.2,opacity:1,fillOpacity:0,dashArray:"2,4"},
+
+  bangunan:{color:"#FFFFFF",weight:0.8,fillColor:"#FFD600",fillOpacity:0.4,opacity:1},
+  kawasan_kumuh:{color:"#FFFFFF",weight:1,fillColor:"#F50057",fillOpacity:0.75,opacity:1},
+  pembangunan_gedung:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#FF6D00",fillOpacity:1,opacity:1},
+
+  jalur_halte:{color:"#FF00C8",weight:3,opacity:1},
+  titik_halte:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#C511FF",fillOpacity:1,opacity:1},
+
+  hidran:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#00B0FF",fillOpacity:1,opacity:1},
+  rantai_pasok:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#AEEA00",fillOpacity:1,opacity:1},
+  reklame:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#FF80AB",fillOpacity:1,opacity:1},
+  titik_bm:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#651FFF",fillOpacity:1,opacity:1},
+
+  inlet:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#1565FF",fillOpacity:1,opacity:1},
+  manhole_drainase:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#00BCD4",fillOpacity:1,opacity:1},
+  sumur_resapan:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#009688",fillOpacity:1,opacity:1},
+  zona_drainase:{color:"#304FFE",weight:2.5,opacity:1},
+  saluran_air_hujan:{color:"#00E5FF",weight:2.5,opacity:1},
+
+  kabel_fiber_optik:{color:"#D500F9",weight:2.5,opacity:1},
+  manhole_fiber_optik:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#AA00FF",fillOpacity:1,opacity:1},
+  tiang_fiber_optik:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#7C4DFF",fillOpacity:1,opacity:1},
+
+  manhole_sal:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#AD1457",fillOpacity:1,opacity:1},
+  pipa_induk:{color:"#E53935",weight:2.5,opacity:1},
+  pipa_glontor:{color:"#FF7043",weight:2.5,opacity:1},
+  pipa_lateral:{color:"#C2185B",weight:2,opacity:1},
+
+  jalan_inspeksi:{color:"#F4511E",weight:2.5,opacity:1},
+  jalan_kota:{color:"#FFC107",weight:3,opacity:1},
+  jalan_lingkungan:{color:"#8BC34A",weight:2,opacity:1},
+  trotoar:{color:"#AB47BC",weight:2.5,opacity:1},
+  jalur_pemandu:{color:"#F8F8FF",weight:2.5,opacity:1},
+  jembatan:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#D50000",fillOpacity:1,opacity:1},
+
+  tegangan_menengah:{color:"#FF9100",weight:2.5,opacity:1},
+  tegangan_rendah:{color:"#FDD835",weight:2,opacity:1},
+  rumah_kabel:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#558B2F",fillOpacity:1,opacity:1},
+  tiang_listrik:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#EF6C00",fillOpacity:1,opacity:1},
+  trafo_listrik:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#827717",fillOpacity:1,opacity:1},
+
+  jaringan_pdam:{color:"#0288D1",weight:2.5,opacity:1},
+
+  sungai:{color:"#00A6FF",weight:3,opacity:1},
+  talud_code:{color:"#795548",weight:2.8,opacity:1},
+  titik_talud_sungai:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#304FFE",fillOpacity:1,opacity:1},
+
+  high_mes_tower:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#FF0059",fillOpacity:1,opacity:1},
+  papan_tanah_negara:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#18FFFF",fillOpacity:1,opacity:1},
+  rumija:{radius:5,color:"#FFFFFF",weight:1,fillColor:"#B388FF",fillOpacity:1,opacity:1}
 };
 
 function featureCollection(rows: Array<{ geometry: unknown; properties: Record<string, unknown> }>) {
