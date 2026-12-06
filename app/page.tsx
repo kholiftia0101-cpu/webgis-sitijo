@@ -227,7 +227,7 @@ return (
               code: "L",
               name: "LINTAS",
               description: "Layanan Informasi Jembatan Kota Yogyakarta",
-              url: "https://lintas.geo-ai.id",
+              url: "https://lintasdpupkpyk.vercel.app/",
               color: "#EAF2F9",
             },
             {
