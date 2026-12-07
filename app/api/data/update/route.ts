@@ -128,7 +128,7 @@ const GROUPS = [
   {
     id: "sungai",
     label: "Sungai",
-    tables: ["sungai", "talud_sungai"],
+    tables: ["sungai", "talud_code", "titik_talud_sungai"],
   },
 ] as const;
 
@@ -174,7 +174,8 @@ const LABELS: Record<string, string> = {
   trafo_listrik: "Trafo Listrik",
   jaringan_pdam: "Jaringan PDAM",
   sungai: "Sungai",
-  talud_sungai: "Talud Sungai",
+  talud_code: "Talud Code",
+  titik_talud_sungai: "Titik Talud Sungai",
 };
 
 // Primary key mengikuti pemetaan yang digunakan pada API versi sebelumnya.
@@ -220,7 +221,8 @@ const PRIMARY_KEYS: Record<string, string> = {
   trafo_listrik: "id",
   jaringan_pdam: "id_pdam",
   sungai: "id",
-  talud_sungai: "id",
+  talud_code: "id",
+  titik_talud_sungai: "id",
 };
 
 const ALLOWED_TABLES = new Set<string>(
