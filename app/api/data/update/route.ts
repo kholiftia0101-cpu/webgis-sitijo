@@ -206,7 +206,7 @@ const PRIMARY_KEYS: Record<string, string> = {
   pipa_glontor: "id",
   pipa_induk: "id",
   pipa_lateral: "id",
-  jalan_kota: "id_jalan",
+  jalan_kota: "id",
   jalan_lingkungan: "id_jalan",
   jalur_pemandu: "id",
   jembatan: "id",
