@@ -214,7 +214,7 @@ const GROUPS = [
   {
     id: "sungai",
     label: "Sungai",
-    tables: ["sungai", "talud_sungai"],
+    tables: ["sungai", "talud_code", "titik_talud_sungai"],
   },
 ] as const;
 
@@ -254,7 +254,8 @@ const LABELS: Record<string, string> = {
 
   jaringan_pdam: "Jaringan PDAM",
   sungai: "Sungai",
-  talud_sungai: "Talud Sungai",
+  talud_code: "Talud Code",
+  titik_talud_sungai: "Titik Talud Sungai",
 
   inlet: "Inlet",
   saluran_air_hujan: "Saluran Air Hujan",
