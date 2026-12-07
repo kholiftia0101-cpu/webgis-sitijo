@@ -160,6 +160,7 @@ const GROUPS: Record<string, string[]> = {
     "jalur_pemandu",
     "jembatan",
     "trotoar",
+    "rumija",
   ],
   jaringan_listrik: [
     "tegangan_menengah",
