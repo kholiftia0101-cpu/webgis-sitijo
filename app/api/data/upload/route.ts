@@ -133,8 +133,7 @@ const GROUPS: Record<string, string[]> = {
     "rantai_pasok",
     "reklame",
     "titik_bm",
-    "kawasan_kumuh",
-    "pembangunan_gedung",
+    "papan_tanah_negara",
   ],
   jaringan_drainase: [
     "inlet",
