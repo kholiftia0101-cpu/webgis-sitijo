@@ -51,7 +51,7 @@ const LAYERS: Record<string, LayerConfig> = {
   cermin_jalan: { table: "cermin_jalan", geom: "geom" },
   kamera_pengawas: { table: "kamera_pengawas", geom: "geom" },
   lampu_jalan: { table: "lampu_jalan", geom: "geom" },
-  lampu_lalu_lintas: { table: "lampu_lalu_lintas", geom: "geom" },
+  lampu_lalin: { table: "lampu_lalu_lintas", geom: "geom" },
   rambu_lalin: { table: "rambu_lalu_lintas", geom: "geom" },
   high_mes_tower: { table: "high_mes_tower", geom: "geom" },
 
@@ -120,7 +120,7 @@ const GROUPS: Record<string, string[]> = {
     "high_mes_tower",
     "kamera_pengawas",
     "lampu_jalan",
-    "lampu_lalu_lintas",
+    "lampu_lalin",
     "rambu_lalin",
   ],
   halte: ["titik_halte", "jalur_halte"],
