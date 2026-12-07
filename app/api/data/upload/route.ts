@@ -117,6 +117,7 @@ const LAYERS: Record<string, LayerConfig> = {
 const GROUPS: Record<string, string[]> = {
   atribut_jalan: [
     "cermin_jalan",
+    "high_mes_tower",
     "kamera_pengawas",
     "lampu_jalan",
     "lampu_lalin",
