@@ -82,7 +82,8 @@ const LAYERS: Record<string, LayerConfig> = {
   // PDAM dan Sungai
   jaringan_pdam: { table: "jaringan_pdam" },
   sungai: { table: "sungai" },
-  talud_sungai: { table: "talud_sungai", geom: "geom" },
+  talud_code: { table: "talud_code", geom: "geom" },
+  titik_talud_sungai: { table: "titik_talud_sungai", geom: "geom" },
 
   // Drainase
   inlet: { table: "inlet", geom: "geom" },
@@ -170,7 +171,7 @@ const GROUPS: Record<string, string[]> = {
     "trafo_listrik",
   ],
   jaringan_pdam: ["jaringan_pdam"],
-  sungai: ["sungai", "talud_sungai"],
+  sungai: ["sungai", "talud_code", "titik_talud_sungai"],
 };
 
 const ALLOWED_GEOMETRIES = new Set([
