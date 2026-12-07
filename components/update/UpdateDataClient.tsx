@@ -87,6 +87,7 @@ export default function UpdateDataClient({
   const [search, setSearch] = useState("");
 
   const [page, setPage] = useState(1);
+  const [pageJump, setPageJump] = useState("1");
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -108,6 +109,10 @@ export default function UpdateDataClient({
   const [deleteReason, setDeleteReason] = useState("");
 
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setPageJump(String(page));
+  }, [page]);
 
   // Mengidentifikasi permintaan API terbaru.
   // Respons dari permintaan sebelumnya akan diabaikan.
@@ -188,6 +193,7 @@ export default function UpdateDataClient({
 
         setDataset(result);
         setPage(targetPage);
+        setPageJump(String(targetPage));
         setSelectedId(null);
 
       } catch (error) {
@@ -249,6 +255,20 @@ export default function UpdateDataClient({
   const startNumber = currentDataset
     ? (currentDataset.page - 1) * currentDataset.limit + 1
     : 0;
+
+  const totalPages = Math.max(1, currentDataset?.totalPages || 1);
+
+  const pageNumbers = useMemo(() => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, index) => index + 1);
+    }
+
+    const pages = new Set<number>([1, totalPages]);
+    for (let value = Math.max(2, page - 1); value <= Math.min(totalPages - 1, page + 1); value++) {
+      pages.add(value);
+    }
+    return Array.from(pages).sort((a, b) => a - b);
+  }, [page, totalPages]);
 
   const endNumber = currentDataset
     ? Math.min(
@@ -730,46 +750,78 @@ export default function UpdateDataClient({
 
               {/* PAGINATION */}
               {currentDataset && (
-                <div className="ud-pagination">
-                  <span>
-                    Menampilkan{" "}
-                    {currentDataset.total ? startNumber : 0}
-                    –{endNumber} dari{" "}
-                    {currentDataset.total.toLocaleString("id-ID")}{" "}
-                    data
-                  </span>
+                <div className="ud-pagination-wrap">
+                  <div className="ud-pagination-summary">
+                    Menampilkan {currentDataset.total ? startNumber : 0}
+                    –{endNumber} dari {currentDataset.total.toLocaleString("id-ID")} data
+                  </div>
 
-                  <div>
+                  <div className="ud-pagination-controls">
                     <button
+                      className="ud-page-nav"
                       disabled={page <= 1 || loading}
-                      onClick={() =>
-                        setPage((value) =>
-                          Math.max(1, value - 1)
-                        )
-                      }
+                      onClick={() => setPage((value) => Math.max(1, value - 1))}
                     >
-                      <ChevronLeft size={16} />
-                      Sebelumnya
+                      <ChevronLeft size={15} /> Sebelumnya
                     </button>
 
-                    <span>
-                      Halaman {currentDataset.page} /{" "}
-                      {currentDataset.totalPages}
-                    </span>
+                    <div className="ud-page-numbers">
+                      {pageNumbers.map((pageNumber, index) => (
+                        <span className="ud-page-number-wrap" key={pageNumber}>
+                          {index > 0 && pageNumber - pageNumbers[index - 1] > 1 && (
+                            <span className="ud-page-ellipsis">…</span>
+                          )}
+                          <button
+                            className={`ud-page-number ${pageNumber === page ? "active" : ""}`}
+                            disabled={loading}
+                            aria-current={pageNumber === page ? "page" : undefined}
+                            onClick={() => setPage(pageNumber)}
+                          >
+                            {pageNumber}
+                          </button>
+                        </span>
+                      ))}
+                    </div>
 
                     <button
-                      disabled={
-                        page >= currentDataset.totalPages ||
-                        loading
-                      }
-                      onClick={() =>
-                        setPage((value) => value + 1)
-                      }
+                      className="ud-page-nav"
+                      disabled={page >= totalPages || loading}
+                      onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
                     >
-                      Berikutnya
-                      <ChevronRight size={16} />
+                      Berikutnya <ChevronRight size={15} />
+                    </button>
+
+                    <button
+                      className="ud-page-last"
+                      disabled={page >= totalPages || loading}
+                      onClick={() => setPage(totalPages)}
+                    >
+                      Terakhir <ChevronRight size={15} />
                     </button>
                   </div>
+
+                  <form
+                    className="ud-page-jump"
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const requestedPage = Number.parseInt(pageJump, 10);
+                      if (Number.isFinite(requestedPage)) {
+                        setPage(Math.min(totalPages, Math.max(1, requestedPage)));
+                      }
+                    }}
+                  >
+                    <label htmlFor="ud-page-jump-input">Ke halaman</label>
+                    <input
+                      id="ud-page-jump-input"
+                      type="number"
+                      min={1}
+                      max={totalPages}
+                      value={pageJump}
+                      onChange={(event) => setPageJump(event.target.value)}
+                    />
+                    <button type="submit" disabled={loading}>Pergi</button>
+                    <span>dari {totalPages}</span>
+                  </form>
                 </div>
               )}
             </section>
