@@ -123,6 +123,10 @@ const GROUPS: Record<string, string[]> = {
     "rambu_lalin",
   ],
   halte: ["titik_halte", "jalur_halte"],
+  bangunan: [
+    "kawasan_kumuh",
+    "pembangunan_gedung",
+  ],
   infrastruktur_pendukung: [
     "hidran",
     "rantai_pasok",
